@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cotswold Way Trek Plan | 102-Mile National Trail Guide</title>
+    <style>
+        :root {
+            --primary: #2c5f2d;
+            --secondary: #97bc62;
+            --accent: #ffc857;
+            --text: #333;
+            --bg: #fafafa;
+            --border: #ddd;
+            --white: #fff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--bg);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), #1a401b);
+            color: var(--white);
+            padding: 40px 20px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .disclaimer {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            font-size: 0.95rem;
+        }
+        
+        /* Tab Navigation */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 0;
+        }
+        
+        .tab-button {
+            padding: 12px 20px;
+            background: #e9ecef;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text);
+            transition: all 0.3s ease;
+            border-radius: 5px 5px 0 0;
+            margin-bottom: -2px;
+        }
+        
+        .tab-button:hover {
+            background: var(--secondary);
+            color: var(--white);
+        }
+        
+        .tab-button.active {
+            background: var(--primary);
+            color: var(--white);
+        }
+        
+        @media (max-width: 768px) {
+            .tab-button {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+                flex: 1 1 auto;
+                text-align: center;
+            }
+            
+            .tabs {
+                gap: 3px;
+            }
+        }
+        
+        /* Tab Content */
+        .tab-content {
+            display: none;
+            background: var(--white);
+            padding: 30px;
+            border-radius: 0 5px 5px 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        h2 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            border-bottom: 3px solid var(--secondary);
+            padding-bottom: 10px;
+        }
+        
+        h3 {
+            color: var(--primary);
+            font-size: 1.3rem;
+            margin: 25px 0 15px 0;
+        }
+        
+        h4 {
+            color: #555;
+            font-size: 1.1rem;
+            margin: 20px 0 10px 0;
+        }
+        
+        p {
+            margin-bottom: 15px;
+        }
+        
+        ul, ol {
+            margin-bottom: 15px;
+            padding-left: 30px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+        
+        a {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+        
+        a:hover {
+            color: var(--secondary);
+        }
+        
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95rem;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border: 1px solid var(--border);
+        }
+        
+        th {
+            background: var(--primary);
+            color: var(--white);
+            font-weight: 600;
+        }
+        
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        tr:hover {
+            background: #e9ecef;
+        }
+        
+        @media (max-width: 768px) {
+            table {
+                font-size: 0.85rem;
+            }
+            
+            th, td {
+                padding: 8px 10px;
+            }
+        }
+        
+        /* Boxes and Highlights */
+        .info-box {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .success-box {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        /* Itinerary Days */
+        .day-box {
+            background: #f8f9fa;
+            border: 1px solid var(--border);
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .day-box h4 {
+            margin-top: 0;
+            color: var(--primary);
+        }
+        
+        /* Budget Section */
+        .budget-summary {
+            background: linear-gradient(135deg, var(--primary), #1a401b);
+            color: var(--white);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .budget-summary h3 {
+            color: var(--white);
+            border-bottom-color: var(--accent);
+        }
+        
+        .budget-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .budget-card {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .budget-card h4 {
+            margin-top: 0;
+            color: var(--primary);
+        }
+        
+        /* Visa Section */
+        .visa-section {
+            border: 2px solid var(--primary);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            background: #f0f7f0;
+        }
+        
+        .official-source {
+            background: var(--primary);
+            color: var(--white);
+            padding: 10px 15px;
+            border-radius: 5px;
+            display: inline-block;
+            margin: 10px 0;
+        }
+        
+        .official-source a {
+            color: var(--accent);
+        }
+        
+        .date-stamp {
+            background: #6c757d;
+            color: var(--white);
+            padding: 5px 10px;
+            border-radius: 3px;
+            font-size: 0.85rem;
+            margin-left: 10px;
+        }
+        
+        /* Footer */
+        footer {
+            background: #333;
+            color: var(--white);
+            padding: 30px 20px;
+            text-align: center;
+            margin-top: 40px;
+        }
+        
+        footer a {
+            color: var(--accent);
+        }
+        
+        .footer-note {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-top: 15px;
+        }
+        
+        /* Responsive Typography */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+            
+            header p {
+                font-size: 1rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+            
+            .tab-content {
+                padding: 20px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Cotswold Way Trek Plan</h1>
+        <p>A Comprehensive Guide to Walking the 102-Mile National Trail</p>
+        <p style="font-size: 0.9rem; margin-top: 10px;">From Chipping Campden to Bath Abbey</p>
+    </header>
+    
+    <div class="container">
+        <div class="disclaimer">
+            <strong>Important Notice:</strong> This plan is for informational purposes only and does not constitute personalized medical, legal, or immigration advice. Verify all time-sensitive information (especially visa requirements) directly against official sources before travel. All costs shown are estimates based on current pricing as of October 2026 and may vary by season, location, and individual circumstances.
+        </div>
+        
+        <!-- Tab Navigation -->
+        <div class="tabs" role="tablist">
+            <button class="tab-button active" onclick="openTab(event, 'route')" role="tab" aria-selected="true">Route & Stages</button>
+            <button class="tab-button" onclick="openTab(event, 'itinerary')" role="tab" aria-selected="false">Itinerary</button>
+            <button class="tab-button" onclick="openTab(event, 'preparation')" role="tab" aria-selected="false">Preparation</button>
+            <button class="tab-button" onclick="openTab(event, 'navigation')" role="tab" aria-selected="false">Navigation & Safety</button>
+            <button class="tab-button" onclick="openTab(event, 'equipment')" role="tab" aria-selected="false">Equipment</button>
+            <button class="tab-button" onclick="openTab(event, 'accommodation')" role="tab" aria-selected="false">Accommodation</button>
+            <button class="tab-button" onclick="openTab(event, 'transport')" role="tab" aria-selected="false">Transport</button>
+            <button class="tab-button" onclick="openTab(event, 'food')" role="tab" aria-selected="false">Food & Water</button>
+            <button class="tab-button" onclick="openTab(event, 'budget')" role="tab" aria-selected="false">Budget</button>
+            <button class="tab-button" onclick="openTab(event, 'visa')" role="tab" aria-selected="false">UK Visa (India)</button>
+        </div>
+        
+        <!-- Route & Stages Tab -->
+        <div id="route" class="tab-content active" role="tabpanel">
+            <h2>Route Overview & Official Stages</h2>
+            
+            <div class="info-box">
+                <strong>Official Distance:</strong> 102 miles (164 km)<br>
+                <strong>Direction:</strong> Traditionally walked north-to-south from Chipping Campden to Bath<br>
+                <strong>Classification:</strong> National Trail within the Cotswolds Area of Outstanding Natural Beauty (AONB)<br>
+                <strong>Highest Point:</strong> Cleeve Hill at 325m/1,066ft<br>
+                <strong>Waymarking:</strong> Acorn symbols on wooden posts
+            </div>
+            
+            <h3>Official Stage Breakdown</h3>
+            <p>The Cotswold Way can be divided into fifteen traditional stages. Through-walkers typically combine these into sensible overnight legs based on their chosen pace.</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Stage</th>
+                        <th>Route</th>
+                        <th>Distance</th>
+                        <th>Highlights</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>1</td><td>Chipping Campden → Broadway</td><td>6 mi / 9.6 km</td><td>Dover's Hill views, Cotswold Olimpick Games site</td></tr>
+                    <tr><td>2</td><td>Broadway → Wood Stanway</td><td>6.5 mi / 10.5 km</td><td>Shenberrow Camp, Stanton village, Stanway Estate fountain</td></tr>
+                    <tr><td>3</td><td>Wood Stanway → Winchcombe</td><td>5.4 mi / 8.8 km</td><td>Beckbury Camp, Hailes Abbey ruins</td></tr>
+                    <tr><td>4</td><td>Winchcombe → Cleeve Hill</td><td>5.6 mi / 9.0 km</td><td>Belas Knap long barrow, highest point in Cotswolds</td></tr>
+                    <tr><td>5</td><td>Cleeve Hill → Dowdeswell</td><td>5.5 mi / 8.9 km</td><td>Prestbury Hill butterfly reserve, reservoir</td></tr>
+                    <tr><td>6</td><td>Dowdeswell → Leckhampton Hill</td><td>4.7 mi / 7.6 km</td><td>Lineover Wood, Devil's Chimney rock pillar</td></tr>
+                    <tr><td>7</td><td>Leckhampton Hill → Birdlip</td><td>5.6 mi / 9.0 km</td><td>Crickley Hill Country Park, Barrow Wake</td></tr>
+                    <tr><td>8</td><td>Birdlip → Painswick</td><td>8.6 mi / 13.9 km</td><td>Cooper's Hill (cheese-rolling), Painswick Beacon, Rococo Garden</td></tr>
+                    <tr><td>9</td><td>Painswick → King's Stanley</td><td>7.8 mi / 12.6 km</td><td>Haresfield Beacon, Stroudwater Navigation canal</td></tr>
+                    <tr><td>10</td><td>King's Stanley → Dursley</td><td>7.2 mi / 11.6 km</td><td>Coaley Peak, 360° panoramic views</td></tr>
+                    <tr><td>11</td><td>Dursley → Wotton-under-Edge</td><td>7.3 mi / 11.8 km</td><td>Stinchcombe Hill, Tyndale Monument</td></tr>
+                    <tr><td>12</td><td>Wotton-under-Edge → Hawkesbury Upton</td><td>7.4 mi / 11.9 km</td><td>Newark Park, Alderley village</td></tr>
+                    <tr><td>13</td><td>Hawkesbury Upton → Tormarton</td><td>7.7 mi / 12.4 km</td><td>Horton Fort, Capability Brown parkland at Dodington Park</td></tr>
+                    <tr><td>14</td><td>Tormarton → Cold Ashton</td><td>6.6 mi / 10.6 km</td><td>Dyrham Park (National Trust)</td></tr>
+                    <tr><td>15</td><td>Cold Ashton → Bath</td><td>10.2 mi / 16.5 km</td><td>Battle of Lansdown sites, Bath Racecourse, Bath Abbey finish</td></tr>
+                </tbody>
+            </table>
+            
+            <div class="success-box">
+                <strong>Source:</strong> Official route information verified against <a href="https://www.nationaltrail.co.uk/en_GB/trails/cotswold-way/" target="_blank" rel="noopener noreferrer">National Trails (nationaltrail.co.uk)</a> and <a href="https://cotswoldway.org/stages" target="_blank" rel="noopener noreferrer">Cotswold Way Association</a>.
+            </div>
+        </div>
+        
+        <!-- Itinerary Tab -->
+        <div id="itinerary" class="tab-content" role="tabpanel">
+            <h2>Day-by-Day Itinerary Options</h2>
+            
+            <p>Most through-walkers choose either a compact 7-day plan or a more leisurely 10-day schedule. Both cover the same trail; seven days means longer stages while ten days softens daily distances and allows more sightseeing time.</p>
+            
+            <div class="warning-box">
+                <strong>Note:</strong> Actual walking distances may be slightly higher than official figures due to path diversions. The National Trail is 102 miles on paper but may feel closer to 106+ miles when accounting for detours.
+            </div>
+            
+            <h3>Recommended 10-Day Itinerary</h3>
+            <p>This comfort pace is recommended for most walkers, especially first-time National Trail thru-hikers. Daily stages average around 10 miles.</p>
+            
+            <div class="day-box">
+                <h4>Day 1: Chipping Campden → Broadway</h4>
+                <p><strong>Distance:</strong> ~6 miles | <strong>Overnight:</strong> Broadway</p>
+                <p>Gentle opening day with time for the Market Hall and Broadway Tower. Climb toward Dover's Hill for excellent views over the Severn Vale.</p>
+            </div>
+            
+            <div class="day-box">
+                <h4>Day 2: Broadway → Winchcombe</h4>
+                <p><strong>Distance:</strong> ~12 miles | <strong>Overnight:</strong> Winchcombe</p>
+                <p>Village-to-village walking through Stanton and Stanway country. Winchcombe is an excellent overnight hub with good accommodation options.</p>
+            </div>
+            
+            <div class="day-box">
+                <h4>Day 3: Winchcombe → Cleeve Hill</h4>
+                <p><strong>Distance:</strong> ~9 miles | <strong>Overnight:</strong> Near Cleeve Hill</p>
+                <p>Climb to the high ground passing Belas Knap long barrow. Stay on the ridge to reach the highest point on the Cotswold Way.</p>
+            </div>
+            
+            <div class="day-box">
+                <h4>Day 4: Cleeve Hill → Birdlip / Leckhampton</h4>
+                <p><strong>Distance:</strong> ~11 miles | <strong>Overnight:</strong> Birdlip area</p>
+                <p>Cross the Cheltenham scarp without forcing a marathon day. Pass Devil's Chimney and Crickley Hill.</p>
+            </div>
+            
+            <div class="day-box">
+                <h4>Day 5: Birdlip → Painswick</h4>
+                <p><strong>Distance:</strong> ~9 miles | <strong>Overnight:</strong> Painswick</p>
+                <p>Arrive with time to walk the churchyard yews or visit the Painswick Rococo Garden. Painswick rewards a 10-day pace especially well.</p>
+            </div>
+            
+            <div class="day-box">
+                <h4>Day 6: Painswick → King's Stanley</h4>
+                <p><strong>Distance:</strong> ~8 miles | <strong>Overnight:</strong> King's Stanley</p>
+                <p>A mid-trail stage with softer pacing through Haresfield Beacon and along the Stroudwater Navigation canal.</p>
+            </div>
+            
+            <div class="day-box">
+                <h4>Day 7: King's Stanley → Dursley</h4>
+                <p><strong>Distance:</strong> ~7 miles | <strong>Overnight:</strong> Dursley</p>
+                <p>Pass Coaley Peak with spectacular 360° panoramic views over Gloucestershire and beyond.</p>
+            </div>
+            
+            <div class="day-box">
+                <h4>Day 8: Dursley → Wotton-under-Edge</h4>
+                <p><strong>Distance:</strong> ~7 miles | <strong>Overnight:</strong> Wotton-under-Edge</p>
+                <p>Classic southern Cotswold stages with views over Stinchcombe Hill and the Tyndale Monument.</p>
+            </div>
+            
+            <div class="day-box">
+                <h4>Day 9: Wotton-under-Edge → Cold Ashton / Tormarton</h4>
+                <p><strong>Distance:</strong> ~12 miles | <strong>Overnight:</strong> Tormarton or Cold Ashton</p>
+                <p>Position yourself for a calm final approach. Pass Dodington Park with Capability Brown's parkland and Dyrham Park (National Trust).</p>
+            </div>
+            
+            <div class="day-box">
+                <h4>Day 10: Cold Ashton → Bath</h4>
+                <p><strong>Distance:</strong> ~10 miles | <strong>Overnight:</strong> Bath</p>
+                <p>Follow the final stage past Battle of Lansdown sites, through Bath Racecourse, and finish at Bath Abbey. Time for a celebratory drink and perhaps the Roman Baths.</p>
+            </div>
+            
+            <h3>Alternative 7-Day Option (Experienced Hikers)</h3>
+            <p>For fit walkers comfortable with 14-15 mile days, consider combining stages. See also: <a href="https://cotswoldway.org/articles/cotswold-way-itinerary-7-vs-10-days" target="_blank" rel="noopener noreferrer">Cotswold Way itinerary comparison</a>.</p>
+        </div>
+        
+        <!-- Preparation Tab -->
+        <div id="preparation" class="tab-content" role="tabpanel">
+            <h2>Preparation & Fitness Guidance</h2>
+            
+            <h3>Physical Fitness Requirements</h3>
+            <p>The Cotswold Way is considered one of Britain's easier long-distance trails. It features rolling hills rather than steep mountains, making it suitable for anyone with average fitness who plans to complete the walk over 9-10 days.</p>
+            
+            <div class="info-box">
+                <ul>
+                    <li><strong>7-day option:</strong> Requires higher fitness level (13-17 miles/day)</li>
+                    <li><strong>9-10 day option:</strong> Suitable for average fitness levels (~10 miles/day)</li>
+                    <li><strong>Training period:</strong> 2-3 months of preparation recommended</li>
+                </ul>
+            </div>
+            
+            <h3>Pre-Trek Training Recommendations</h3>
+            <ul>
+                <li><strong>Regular walking:</strong> Build up weekly mileage progressively, including walks on varied terrain</li>
+                <li><strong>Hill training:</strong> If possible, include hill workouts to prepare for the escarpment sections</li>
+                <li><strong>Loaded backpack practice:</strong> Walk with your intended pack weight several times before departure</li>
+                <li><strong>Strength exercises:</strong> Squats, lunges, deadlifts for leg and core strength</li>
+                <li><strong>Cardiovascular fitness:</strong> Incorporate cycling, swimming, or jogging for overall endurance</li>
+            </ul>
+            
+            <h3>Footwear Break-in</h3>
+            <div class="warning-box">
+                <strong>Crucial:</strong> Test boots or trail shoes on multiple walks before your trip. Blisters can ruin your trek if footwear isn't properly broken in. Full hiking boots are not required—sturdy trail runners work well as the path isn't particularly rocky.
+            </div>
+            
+            <h3>Pre-Trip Checklist</h3>
+            <ul>
+                <li>Confirm physical fitness level matches chosen itinerary pace</li>
+                <li>Complete several half-day to full-day test walks</li>
+                <li>Practice using navigation tools (app or map)</li>
+                <li>Test all equipment in real conditions</li>
+                <li>Check travel insurance covers hiking activities</li>
+                <li>If applicable, ensure valid visa documentation</li>
+            </ul>
+        </div>
+        
+        <!-- Navigation & Safety Tab -->
+        <div id="navigation" class="tab-content" role="tabpanel">
+            <h2>Navigation, Weather & Safety</h2>
+            
+            <h3>Navigation</h3>
+            <p>The Cotswold Way is well signposted throughout with acorn arrow signs on wooden posts. However, some sections may require extra attention in poor visibility.</p>
+            
+            <div class="success-box">
+                <strong>Recommended Tools:</strong>
+                <ul>
+                    <li>Offline mapping app (OS Maps, AllTrails, or similar)</li>
+                    <li>Physical guidebook (Cicerone or Haynes guides highly rated)</li>
+                    <li>Smartphone with power bank backup</li>
+                    <li>Paper map as contingency (mobile coverage can be patchy)</li>
+                </ul>
+            </div>
+            
+            <p>Interactive maps with distance measurers are available at <a href="https://www.nationaltrail.co.uk/en_GB/trails/cotswold-way/route/" target="_blank" rel="noopener noreferrer">nationaltrail.co.uk</a>.</p>
+            
+            <h3>Weather in the Cotswolds</h3>
+            <p>The Cotswolds has a Southern England climate—generally warmer and drier than northern UK but still unpredictable. Rain is possible any season.</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Season</th>
+                        <th>Temperatures</th>
+                        <th>Notes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Spring (March-May)</td>
+                        <td>5-15°C / 41-59°F</td>
+                        <td>Unpredictable; waterproof essential</td>
+                    </tr>
+                    <tr>
+                        <td>Summer (June-August)</td>
+                        <td>12-25°C / 54-77°F+</td>
+                        <td>Possible heat; carry plenty of water</td>
+                    </tr>
+                    <tr>
+                        <td>Autumn (September-November)</td>
+                        <td>5-18°C / 41-64°F</td>
+                        <td>Shorter days; layers important</td>
+                    </tr>
+                    <tr>
+                        <td>Winter (December-February)</td>
+                        <td>0-8°C / 32-46°F</td>
+                        <td>Very short days; mud likely</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="info-box">
+                <strong>Key Weather Considerations:</strong> Nighttime temperatures drop significantly even in summer. Always pack layers regardless of season. Sun protection is essential during summer months.
+            </div>
+            
+            <h3>Safety Considerations</h3>
+            
+            <h4>Livestock</h4>
+            <p>Sheep and cattle are common along the trail. Follow National Farmers Union guidance:</p>
+            <ul>
+                <li>Keep dogs on leads around livestock</li>
+                <li>Avoid separating cows from calves</li>
+                <li>Walk quietly past herds; don't run or panic if approached</li>
+                <li>Use alternative paths when asked by farmers</li>
+            </ul>
+            
+            <h4>Terrain Safety</h4>
+            <ul>
+                <li>Some steep descents require careful footing—hiking poles recommended for knee protection</li>
+                <li>Mud can be treacherous after rain—take time on slippery sections</li>
+                <li>Heather burns sometimes occur in late summer; check local notices</li>
+            </ul>
+            
+            <h4>Emergency Preparedness</h4>
+            <ul>
+                <li><strong>Mobile Coverage:</strong> Patchy in rural sections—carry a paper map as backup</li>
+                <li><strong>Remote Sections:</strong> Limited help points between villages—tell someone your itinerary</li>
+                <li><strong>First Aid:</strong> Carry basic kit including blister treatment</li>
+                <li><strong>Emergency Number:</strong> Dial 999 in the UK for emergency services</li>
+                <li><strong>Nearby Assistance:</strong> Note locations of pubs, farms, and telephone boxes along your route</li>
+            </ul>
+            
+            <div class="warning-box">
+                <strong>Important:</strong> Wild camping is illegal in England. Few campsites are available along the route—plan accommodation in advance.
+            </div>
+        </div>
+        
+        <!-- Equipment Tab -->
+        <div id="equipment" class="tab-content" role="tabpanel">
+            <h2>Equipment & Packing List</h2>
+            
+            <h3>Backpack</h3>
+            <p>A 30-45L daypack is sufficient if booking accommodation with luggage transfer service, or if carrying an overnight bag between B&Bs that don't provide transfer.</p>
+            
+            <h3>Essential Gear Checklist</h3>
+            
+            <div class="info-box">
+                <h4>Footwear & Clothing</h4>
+                <ul>
+                    <li>✓ Sturdy walking shoes or trail running shoes (properly broken in)</li>
+                    <li>✓ Waterproof breathable jacket</li>
+                    <li>✓ Waterproof trousers</li>
+                    <li>✓ Moisture-wicking base layers</li>
+                    <li>✓ Fleece or mid-layer insulation</li>
+                    <li>✓ Walking socks (multiple pairs, merino wool recommended)</li>
+                    <li>✓ Sun hat and sunglasses</li>
+                    <li>✓ Warm hat and gloves (even in summer, nights can be cool)</li>
+                </ul>
+            </div>
+            
+            <div class="info-box">
+                <h4>Trekking & Navigation</h4>
+                <ul>
+                    <li>✓ Trekking poles (recommended for downhill sections)</li>
+                    <li>✓ Map/Guidebook or offline GPS app (OS Maps/AllTrails)</li>
+                    <li>✓ Headlamp with spare batteries</li>
+                    <li>✓ Power bank for phone/GPS device</li>
+                    <li>✓ Whistle for emergencies</li>
+                </ul>
+            </div>
+            
+            <div class="info-box">
+                <h4>Health & First Aid</h4>
+                <ul>
+                    <li>✓ Basic first aid kit including blister treatment (blister plasters, moleskin)</li>
+                    <li>✓ Personal medication (plus extras)</li>
+                    <li>✓ Sunscreen</li>
+                    <li>✓ Insect repellent</li>
+                    <li>✓ Hand sanitizer</li>
+                    <li>✓ Plaster strips and antiseptic wipes</li>
+                    <li>✓ Pain relief medication</li>
+                </ul>
+            </div>
+            
+            <div class="info-box">
+                <h4>Hydration & Food</h4>
+                <ul>
+                    <li>✓ Water bottle or hydration bladder (1.5-2L capacity)</li>
+                    <li>✓ Water purification tablets/filter (if planning to use natural sources)</li>
+                    <li>✓ Snacks (energy bars, nuts, dried fruit)</li>
+                    <li>✓ Lunch supplies if not eating out</li>
+                    <li>✓ High-energy snacks for emergencies</li>
+                </ul>
+            </div>
+            
+            <div class="info-box">
+                <h4>Other Essentials</h4>
+                <li>✓ Small repair kit (safety pins, duct tape, needle/thread)</li>
+                <li>✓ Trash bags (Leave No Trace principles)</li>
+                <li>✓ Toiletries and toilet paper</li>
+                <li>✓ Quick-dry towel</li>
+                <li>✓ Cash (some places don't accept cards)</li>
+                <li>✓ ID and travel documents</li>
+                <li>✓ Emergency contact information</li>
+                <li>✓ Travel insurance documents</li>
+            </div>
+            
+            <h3>Not Needed (Unless Camping)</h3>
+            <div class="warning-box">
+                <p>Tent, stove, sleeping bag, and other camping gear are not needed unless you're camping. Wild camping is illegal in England, and campsites are limited along the route. If staying in B&Bs and hotels, bring only personal items and clothes.</p>
+            </div>
+            
+            <h3>Packing Tips</h3>
+            <ul>
+                <li>Pack light—test your pack weight before the trip</li>
+                <li>Use dry bags or zip-lock bags to keep items dry</li>
+                <li>Place frequently used items (water, snacks, map) in easily accessible pockets</li>
+                <li>Wear heavier items on the trail rather than packing them if possible</li>
+                <li>Carry rain gear even if forecast is sunny—weather changes quickly</li>
+            </ul>
+        </div>
+        
+        <!-- Accommodation Tab -->
+        <div id="accommodation" class="tab-content" role="tabpanel">
+            <h2>Accommodation & Booking</h2>
+            
+            <h3>Types of Accommodation</h3>
+            <p>Accommodation options primarily consist of B&Bs, pubs with rooms, guesthouses, and hotels. Very few hostels exist, and wild camping is illegal in England. Limited campsites are available.</p>
+            
+            <h3>Price Categories (Per Room)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Price Range (GBP/night)</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Budget (£)</strong></td>
+                        <td>Under £50</td>
+                        <td>Limited availability; mostly campsites/glamping pods</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Inexpensive (££)</strong></td>
+                        <td>£51–£100</td>
+                        <td>Pub rooms with shared bathrooms, basic B&Bs</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Mid-range (£££)</strong></td>
+                        <td>£101–£150</td>
+                        <td>Standard en-suite rooms</td>
+                    </tr>
+                    <tr>
+                        <td><strong>High-end (££££)</strong></td>
+                        <td>£151+</td>
+                        <td>Luxury hotels/B&Bs</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="info-box">
+                <strong>Note:</strong> These are prices per room, not per person. Splitting costs makes accommodations more affordable. Prices vary by season—off-season (October-April) can save 20-30%. Peak season (July-August) commands premium rates.
+            </div>
+            
+            <h3>Accommodation Highlights by Location</h3>
+            
+            <h4>Chipping Campden (Start Point)</h4>
+            <ul>
+                <li><strong>Cotswold House Hotel and Spa:</strong> Luxury five-star hotel with spa (££££)</li>
+                <li><strong>Bantam Tea Rooms:</strong> Stylish bedrooms above café with breakfast included (£££)</li>
+                <li><strong>The Volunteer Inn:</strong> Good value pub rooms, some with shared bathrooms (££/£££)</li>
+            </ul>
+            
+            <h4>Broadway</h4>
+            <ul>
+                <li><strong>Lygon Arms:</strong> Historic coaching inn, luxurious (££££)</li>
+                <li><strong>The Lodge at Broadway:</strong> Modern, affordable (£££)</li>
+                <li><strong>Horse and Hound Inn:</strong> Simple pub accommodation (£££)</li>
+                <li><strong>Crown and Trumpet:</strong> Right on trail, basic pub rooms (££)</li>
+            </ul>
+            
+            <h4>Winchcombe (Best Northern Hub)</h4>
+            <ul>
+                <li><strong>The Lion Inn:</strong> Beautifully restored 15th-century coaching inn (£££/££££)</li>
+                <li><strong>The White Hart Inn:</strong> Historic coaching inn with rambler rooms featuring shared bathrooms (££/£££)</li>
+            </ul>
+            
+            <h4>Cleeve Hill Area</h4>
+            <ul>
+                <li><strong>Cleeve Hill Hotel:</strong> Four-star with panoramic views (£££)</li>
+                <li><strong>The Rising Sun Hotel:</strong> Greene King pub with beer garden views (££)</li>
+            </ul>
+            
+            <h4>Cheltenham</h4>
+            <ul>
+                <li><strong>The Queens Hotel:</strong> Grand Victorian hotel overlooking Imperial Gardens (££££)</li>
+                <li><strong>Premier Inn:</strong> Budget option in town centre (££)</li>
+                <li><strong>The Charlton Boutique Hotel:</strong> Close to trail (£££)</li>
+            </ul>
+            
+            <h4>Birdlip</h4>
+            <ul>
+                <li><strong>The Royal George:</strong> Traditional pub, good value (££)</li>
+            </ul>
+            
+            <h4>Painswick ("Queen of the Cotswolds")</h4>
+            <ul>
+                <li><strong>The Painswick:</strong> Luxury option in Grade-II listed Palladian house (££££)</li>
+                <li><strong>The Falcon Inn:</strong> Characterful historic inn (£££/££££)</li>
+                <li><strong>St Anne's B&B:</strong> Homely country-style B&B (£££)</li>
+            </ul>
+            
+            <h4>King's Stanley</h4>
+            <ul>
+                <li><strong>The Grey Cottage:</strong> Traditional 1838 cottage B&B (£££)</li>
+            </ul>
+            
+            <h4>Dursley</h4>
+            <ul>
+                <li><strong>Woodland House Bed & Breakfast:</strong> Quiet, friendly couple-run B&B (£££)</li>
+                <li><strong>The Cotswold Nook:</strong> Studio guesthouse (££)</li>
+            </ul>
+            
+            <h4>Wotton-under-Edge</h4>
+            <ul>
+                <li><strong>The Swan Hotel:</strong> 17th-century coaching inn with period features (£££)</li>
+            </ul>
+            
+            <h4>Old Sodbury</h4>
+            <ul>
+                <li><strong>The Dog Inn:</strong> 500-year-old village pub right on the trail (£££)</li>
+                <li><strong>The Cross Hands:</strong> 14th-century posting house, a mile off trail (££)</li>
+            </ul>
+            
+            <h4>Tormarton</h4>
+            <ul>
+                <li><strong>Best Western Compass Inn:</strong> Historic coaching inn, good value (££)</li>
+            </ul>
+            
+            <h4>Cold Ashton</h4>
+            <ul>
+                <li><strong>Hill Farm:</strong> On-route B&B with kitchen facilities (£££)</li>
+                <li><strong>Toghill House Farm:</strong> Working farm with B&B rooms (£££)</li>
+            </ul>
+            
+            <h4>Bath (Finish Point)</h4>
+            <ul>
+                <li><strong>The Royal Crescent Hotel:</strong> Five-star luxury on grand street (££££)</li>
+                <li><strong>Hotel Indigo Bath:</strong> Georgian features with quirky design (£££)</li>
+                <li><strong>Z Hotel Bath:</strong> Affordable chain hotel near Roman Baths (££/£££)</li>
+            </ul>
+            
+            <h3>Booking Tips</h3>
+            <div class="success-box">
+                <ul>
+                    <li>Book 2-6 months ahead for peak seasons (May-September)</li>
+                    <li>Many places still book via phone/email rather than online</li>
+                    <li>"Rambler rooms" with shared facilities offer budget savings</li>
+                    <li>Smaller ridge stops (Cleeve Hill, Birdlip, Hawkesbury Upton, Tormarton) fill quickly in peak season—book those first</li>
+                    <li>Avoid Cheltenham Festival week (usually mid-March) when towns are packed</li>
+                    <li>Keep one flexible night near Bath in case weather delays final days</li>
+                </ul>
+            </div>
+            
+            <div class="info-box">
+                <strong>Luggage Transfer Services:</strong> Several companies offer luggage transport between accommodations so you only need to carry a daypack. Research services like <a href="https://www.mickledore.co.uk/walking-holidays/cotswold-way/prices/" target="_blank" rel="noopener noreferrer">Mickledore Holidays</a> or <a href="https://www.compass-holidays.com/walking-tours-holidays-copy/uk-national-trails/cotswold-way" target="_blank" rel="noopener noreferrer">Compass Holidays</a> for package options.
+            </div>
+        </div>
+        
+        <!-- Transport Tab -->
+        <div id="transport" class="tab-content" role="tabpanel">
+            <h2>Transport & Logistics</h2>
+            
+            <h3>Getting to Chipping Campden (Start Point)</h3>
+            
+            <h4>By Train</h4>
+            <ul>
+                <li><strong>Nearest station:</strong> Moreton-in-Marsh (requires additional 45-minute bus or taxi ride to Chipping Campden)</li>
+                <li><strong>Alternative:</strong> Stratford-upon-Avon (taxi-only connection to Chipping Campden)</li>
+                <li><strong>From London:</strong> Direct trains from London Marylebone to Moreton-in-Marsh take approximately 1 hour 45 minutes</li>
+            </ul>
+            
+            <h4>By Car</h4>
+            <ul>
+                <li>No long-stay parking available in Chipping Campden itself</li>
+                <li>Park in Moreton-in-Marsh (~£5/day) and take transport to start point</li>
+                <li>Consider dropping cars at end point (Bath) and doing one-way walk</li>
+            </ul>
+            
+            <h4>By Coach</h4>
+            <ul>
+                <li>Limited direct services to Chipping Campden</li>
+                <li>Usually requires changing at Stratford-upon-Avon or nearby hubs</li>
+                <li>National Express serves nearby towns—check connections</li>
+            </ul>
+            
+            <h3>Leaving from Bath (End Point)</h3>
+            <div class="success-box">
+                <p>Bath offers excellent transport connectivity. From Bath Spa railway station:</p>
+                <ul>
+                    <li>Direct trains to London Paddington (1.5 hours)</li>
+                    <li>Services to Bristol, Cardiff, and major UK cities</li>
+                    <li>Extensive bus network for regional travel</li>
+                    <li>Taxi services widely available</li>
+                </ul>
+            </div>
+            
+            <h3>Intermediate Transport Options</h3>
+            <ul>
+                <li><strong>Bus Services:</strong> Connect most towns along the route but may not reach exact trail start/end points</li>
+                <li><strong>Taxis:</strong> Available but can be expensive in remote areas</li>
+                <li><strong>Luggage Transfer:</strong> Companies operate services if you prefer not to carry bags between accommodations</li>
+            </ul>
+            
+            <h3>Logistics Planning Checklist</h3>
+            <div class="info-box">
+                <ul>
+                    <li>□ Book train tickets in advance for better rates (London to Moreton-in-Marsh)</li>
+                    <li>□ Arrange onward transport from Bath before arriving</li>
+                    <li>□ Research local bus timetables for flexibility if needed</li>
+                    <li>□ Save contact details for taxi companies along the route</li>
+                    <li>□ Confirm luggage transfer cut-off times if using such services</li>
+                    <li>□ Consider one-way car rental if returning to starting location by car</li>
+                </ul>
+            </div>
+            
+            <h3>Sample Transport Costs</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Route</th>
+                        <th>Mode</th>
+                        <th>Estimated Cost (Adult One-Way)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>London → Moreton-in-Marsh</td>
+                        <td>Train (advance purchase)</td>
+                        <td>£30-70</td>
+                    </tr>
+                    <tr>
+                        <td>Moreton-in-Marsh → Chipping Campden</td>
+                        <td>Taxi</td>
+                        <td>£20-30</td>
+                    </tr>
+                    <tr>
+                        <td>Bath Spa → London Paddington</td>
+                        <td>Train (advance purchase)</td>
+                        <td>£25-60</td>
+                    </tr>
+                    <tr>
+                        <td>Local buses</td>
+                        <td>Single fare</td>
+                        <td>£3-8</td>
+                    </tr>
+                    <tr>
+                        <td>Local taxis</td>
+                        <td>Short trips (5-10 miles)</td>
+                        <td>£15-40</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Food & Water Tab -->
+        <div id="food" class="tab-content" role="tabpanel">
+            <h2>Food & Water Resupply</h2>
+            
+            <h3>Water Sources</h3>
+            <div class="success-box">
+                <p>Tap water is safe to drink throughout the UK. Refill opportunities are plentiful:</p>
+                <ul>
+                    <li>Pubs, cafés, and restaurants in villages along the route</li>
+                    <li>Supermarkets in larger towns (Winchcombe, Cheltenham, Stroud, Wotton-under-Edge, Bath)</li>
+                    <li>Accommodations (most B&Bs and hotels will refill bottles)</li>
+                </ul>
+            </div>
+            
+            <h4>Recommendation:</h4>
+            <p>Carry 1.5-2L water capacity. While natural streams are available along parts of the trail, always treat or filter water if drinking from non-tap sources.</p>
+            
+            <h3>Food Options</h3>
+            
+            <h4>During Walking Days</h4>
+            <ul>
+                <li><strong>Cafés & Pubs:</strong> Most villages have pubs or cafés serving lunch—typical offerings include ploughman's lunches, soup, sandwiches, and hot meals</li>
+                <li><strong>Supermarkets:</strong> Available in larger towns—ideal for stocking up on snacks and picnic supplies</li>
+                <li><strong>Packed Lunches:</strong> Recommended for midday stops, especially on longer days or when aiming to avoid busy lunch crowds</li>
+            </ul>
+            
+            <h4>Evening Meals</h4>
+            <ul>
+                <li><strong>Self-Catering:</strong> Some B&Bs allow kitchen access or provide breakfast ingredients for the next morning</li>
+                <li><strong>Pub Dining:</strong> Most pubs serve evening meals, often specializing in hearty British cuisine</li>
+                <li><strong>Restaurant Options:</strong> Larger towns (Painswick, Cheltenham, Wotton-under-Edge, Bath) offer diverse dining choices</li>
+            </ul>
+            
+            <div class="info-box">
+                <h4>Typical Meal Prices (Estimates)</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Meal Type</th>
+                            <th>Setting</th>
+                            <th>Price Range (GBP)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Breakfast (included in B&B)</td>
+                            <td>Accommodation</td>
+                            <td>Included</td>
+                        </tr>
+                        <tr>
+                            <td>Lunch (café/pub)</td>
+                            <td>Restaurant/café</td>
+                            <td>£8-15</td>
+                        </tr>
+                        <tr>
+                            <td>Ploughman's Lunch</td>
+                            <td>Pub</td>
+                            <td>£10-16</td>
+                        </tr>
+                        <tr>
+                            <td>Dinner (pub meal)</td>
+                            <td>Restaurant/pub</td>
+                            <td>£15-28</td>
+                        </tr>
+                        <tr>
+                            <td>Supermarket groceries (daily)</td>
+                            <td>Self-catered</td>
+                            <td>£8-15</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <h3>Nutrition Tips for Long-Distance Walking</h3>
+            <ul>
+                <li><strong>Caloric Intake:</strong> Expect to burn 2,500-4,000 calories per walking day depending on distance and terrain</li>
+                <li><strong>Carbohydrates:</strong> Essential for sustained energy—include oats, bread, pasta, rice, and fruits</li>
+                <li><strong>Protein:</strong> Important for muscle recovery—eggs, cheese, meat, fish, legumes</li>
+                <li><strong>Fruits & Vegetables:</strong> For vitamins and minerals—aim for variety each day</li>
+                <li><strong>Snacks:</strong> Carry energy bars, nuts, dried fruit, chocolate for quick energy during walks</li>
+                <li><strong>Hydration:</strong> Drink regularly, not just when thirsty—dehydration impacts performance significantly</li>
+            </ul>
+            
+            <h3>Shopping Along the Route</h3>
+            <p>Major towns where supermarkets are available:</p>
+            <ul>
+                <li>Winchcombe (small supermarket/convenience)</li>
+                <li>Cheltenham (full supermarkets including Tesco, Sainsbury's)</li>
+                <li>Stroud/Painswick area (cooperative food stores)</li>
+                <li>Wotton-under-Edge (local supermarket)</li>
+                <li>Bath (extensive shopping including large supermarkets)</li>
+            </ul>
+            
+            <div class="warning-box">
+                <strong>Dietary Requirements:</strong> If you have specific dietary needs, notify accommodations in advance. While vegetarian options are widely available, vegan or gluten-free options may be more limited in smaller villages. Consider carrying some special snacks.
+            </div>
+        </div>
+        
+        <!-- Budget Tab -->
+        <div id="budget" class="tab-content" role="tabpanel">
+            <h2>Detailed Budget Estimates</h2>
+            
+            <div class="disclaimer">
+                <strong>Assumptions & Notes:</strong> All costs shown in GBP (British Pounds). Estimates based on 10-day solo walker scenario as of October 2026. Prices vary significantly by season—peak season (May-September) premiums of 20-30% apply. Off-season bookings can reduce costs. Shared accommodation splits costs substantially.
+            </div>
+            
+            <div class="budget-summary">
+                <h3>Total Estimated Trip Costs (One Person, 10 Days)</h3>
+                <div class="budget-grid">
+                    <div class="budget-card">
+                        <h4>Low Budget</h4>
+                        <p style="font-size: 2rem; font-weight: bold; margin: 15px 0;">£635-925</p>
+                        <p>Camping where possible, rambler rooms, self-catered meals, packed lunches, minimal splurges</p>
+                    </div>
+                    <div class="budget-card">
+                        <h4>Mid-Range</h4>
+                        <p style="font-size: 2rem; font-weight: bold; margin: 15px 0;">£1,225-1,625</p>
+                        <p>Standard en-suite B&B/pub rooms, café lunches, pub dinners, some sightseeing</p>
+                    </div>
+                    <div class="budget-card">
+                        <h4>Comfortable</h4>
+                        <p style="font-size: 2rem; font-weight: bold; margin: 15px 0;">£2,100+</p>
+                        <p>Higher-end B&Bs/hotels, restaurant meals, luggage transfer, full comfort</p>
+                    </div>
+                </div>
+            </div>
+            
+            <h3>Cost Breakdown by Category</h3>
+            
+            <h4>Accommodation (9 Nights)</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Option</th>
+                        <th>Per Night</th>
+                        <th>Total (9 nights)</th>
+                        <th>Notes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Camping / Rambler Rooms</td>
+                        <td>£33-50</td>
+                        <td>£300-450</td>
+                        <td>Limited availability; shared bathrooms common</td>
+                    </tr>
+                    <tr>
+                        <td>Standard En-Suite B&B</td>
+                        <td>£78-100</td>
+                        <td>£700-900</td>
+                        <td>Most common choice for independent walkers</td>
+                    </tr>
+                    <tr>
+                        <td>Mid-Range Hotel/Pub</td>
+                        <td>£133-167</td>
+                        <td>£1,200-1,500</td>
+                        <td>More comfort, often includes restaurant</td>
+                    </tr>
+                    <tr>
+                        <td>Luxury Hotels</td>
+                        <td>£167+</td>
+                        <td>£1,500+</td>
+                        <td>Five-star experiences; splurge option</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h4>Food (Daily)</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Style</th>
+                        <th>Per Day Estimate</th>
+                        <th>Total (10 days)</th>
+                        <th>Details</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Low Budget</td>
+                        <td>£18-25</td>
+                        <td>£180-250</td>
+                        <td>Packed lunches, supermarket dinners, occasional pub lunch</td>
+                    </tr>
+                    <tr>
+                        <td>Mid-Range</td>
+                        <td>£25-35</td>
+                        <td>£250-350</td>
+                        <td>Café lunches (£8-12), pub dinners (£15-25), breakfast included</td>
+                    </tr>
+                    <tr>
+                        <td>Comfortable</td>
+                        <td>£40-50</td>
+                        <td>£400-500</td>
+                        <td>Restaurant meals, wine/drink, treats</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h4>Transport (To/From + Local)</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Type</th>
+                        <th>Low Budget</th>
+                        <th>Mid-Range</th>
+                        <th>Comfortable</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Rail (London area to trail)</td>
+                        <td>£50-80</td>
+                        <td>£80-120</td>
+                        <td>£150+</td>
+                    </tr>
+                    <tr>
+                        <td>Local Transport (taxis/buses)</td>
+                        <td>£10-20</td>
+                        <td>£30-50</td>
+                        <td>£80+</td>
+                    </tr>
+                    <tr>
+                        <td>Luggage Transfer (optional)</td>
+                        <td>£0</td>
+                        <td>£30-50</td>
+                        <td>£70+</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Total Transport</strong></td>
+                        <td><strong>£80-150</strong></td>
+                        <td><strong>£150-250</strong></td>
+                        <td><strong>£300+</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h4>Guidebooks & Maps</h4>
+            <ul>
+                <li><strong>Guidebook (Cicerone/Haynes):</strong> £20-25</li>
+                <li><strong>OS Map Set (optional):</strong> £15-25</li>
+                <li><strong>Downloadable App Premium Features:</strong> Free-£20</li>
+                <li><strong>Total Estimate:</strong> £25-40</li>
+            </ul>
+            
+            <h4>Emergency Fund & Miscellaneous</h4>
+            <ul>
+                <li><strong>Low Budget:</strong> £50 (basic first aid, unexpected expenses)</li>
+                <li><strong>Mid-Range:</strong> £100 (comfort purchases, unexpected delays)</li>
+                <li><strong>Comfortable:</strong> £150+ (extra flexibility, souvenirs, upgrades)</li>
+            </ul>
+            
+            <h3>Additional Optional Costs</h3>
+            <ul>
+                <li><strong>Sightseeing Tickets:</strong>
+                    <ul>
+                        <li>Broadway Tower: ~£5</li>
+                        <li>Dyrham Park (NT): ~£15 adults</li>
+                        <li>Hailes Abbey: Free entry, small parking fees</li>
+                        <li>Roman Baths (Bath): ~£20-23</li>
+                        <li>Salisbury Cathedral (nearby): ~£21</li>
+                    </ul>
+                </li>
+                <li><strong>Travel Insurance:</strong> £30-60 for trip duration</li>
+                <li><strong>Equipment Purchases:</strong> £0-300 depending on existing gear</li>
+            </ul>
+            
+            <div class="warning-box">
+                <strong>Budget Tips:</strong>
+                <ul>
+                    <li>Book accommodation early to lock in lower rates</li>
+                    <li>Share rooms when possible—costs per person drop dramatically</li>
+                    <li>Off-season travel (October-April) reduces accommodation costs by 20-30%</li>
+                    <li>Packed lunches save money versus café dining every day</li>
+                    <li>Use luggage transfer selectively—carrying own bags saves cost</li>
+                    <li>Advance rail ticket purchase can halve transportation costs</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- UK Visa Tab -->
+        <div id="visa" class="tab-content" role="tabpanel">
+            <h2>UK Visitor Visa Requirements for Indian Citizens</h2>
+            
+            <div class="official-source">
+                📅 Information verified October 2026 | Source: <a href="https://www.gov.uk/standard-visitor" target="_blank" rel="noopener noreferrer"><strong>GOV.UK – Standard Visitor Visa</strong></a>
+            </div>
+            
+            <div class="disclaimer" style="background: #ffecec; border-color: #ff6b6b; margin-top: 20px;">
+                <strong>⚠️ Disclaimer:</strong> This section provides general information about UK visitor visa requirements. It is NOT personalized immigration or legal advice. Visa regulations change frequently. ALWAYS verify current requirements directly with official UK government sources before applying. Individual eligibility determinations are made by UK Visas and Immigration officials based on your specific circumstances.
+            </div>
+            
+            <div class="visa-section">
+                <h3>Visa Type Required</h3>
+                <p>Indian citizens MUST obtain a <strong>Standard Visitor Visa</strong> before traveling to the UK. This applies to tourism, walking holidays, visiting friends/family, and short business activities.</p>
+                
+                <h4>Application Portal</h4>
+                <p>All applications must be submitted ONLINE before travel via: <a href="https://visas-immigration.service.gov.uk/apply-visa-type/visit" target="_blank" rel="noopener noreferrer">Apply for Standard Visitor Visa</a></p>
+                
+                <h4>Earliest Application Date</h4>
+                <p>You can apply up to <strong>3 months before your intended travel date</strong>. Apply early to allow for processing time and potential document requests.</p>
+            </div>
+            
+            <h3>Visa Fees (Current as of October 2026)</h3>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Visa Type</th>
+                        <th>Fee (GBP)</th>
+                        <th>Maximum Length of Stay</th>
+                        <th>Best For</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Standard Visitor Visa</strong></td>
+                        <td><strong>£135</strong></td>
+                        <td>Up to 6 months (single visit)</td>
+                        <td>First-time visitors, single trip</td>
+                    </tr>
+                    <tr>
+                        <td>Medical Reasons Visitor Visa</td>
+                        <td>£234</td>
+                        <td>Up to 11 months</td>
+                        <td>Specific medical treatments only</td>
+                    </tr>
+                    <tr>
+                        <td>Academic Visitor Visa</td>
+                        <td>£234</td>
+                        <td>Up to 12 months</td>
+                        <td>Recognized academics only</td>
+                    </tr>
+                    <tr>
+                        <td><strong>2-Year Long-Term Visitor</strong></td>
+                        <td><strong>£506</strong></td>
+                        <td>Multiple visits, 6 months per visit</td>
+                        <td>Regular travelers (2-3 visits/year)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>5-Year Long-Term Visitor</strong></td>
+                        <td><strong>£903</strong></td>
+                        <td>Multiple visits, 6 months per visit</td>
+                        <td>Frequent travelers</td>
+                    </tr>
+                    <tr>
+                        <td><strong>10-Year Long-Term Visitor</strong></td>
+                        <td><strong>£1,128</strong></td>
+                        <td>Multiple visits, 6 months per visit</td>
+                        <td>Very frequent travelers</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="warning-box">
+                <strong>Important Fee Notes:</strong>
+                <ul>
+                    <li>There is NO refund if your application is refused</li>
+                    <li>There is NO refund if you receive a shorter validity visa than requested</li>
+                    <li>Each applicant must pay separate fees—even children require their own applications</li>
+                    <li>Your visa may be cancelled if travel history shows repeated extended stays in the UK</li>
+                </ul>
+            </div>
+            
+            <h3>Processing Times</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Service Level</th>
+                        <th>Decision Timeline</th>
+                        <th>Additional Cost</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Standard Processing</strong></td>
+                        <td><strong>Usually within 3 weeks</strong> from biometric appointment</td>
+                        <td>Included in fee</td>
+                    </tr>
+                    <tr>
+                        <td>Faster Decision Service</td>
+                        <td>Varies by location (1-5 working days possible)</td>
+                        <td>Additional fee applies (availability varies)</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="info-box">
+                <strong>Planning Recommendation:</strong> Apply with <strong>3-12 weeks before planned travel</strong> to account for potential delays or requests for additional documentation. Do not book non-refundable travel until visa is approved.
+            </div>
+            
+            <h3>Required Documents (Official Requirements)</h3>
+            
+            <div class="success-box">
+                <p><strong>Essential Documentation List:</strong></p>
+                <ol>
+                    <li><strong>Valid Passport</strong> – Must be valid for the ENTIRE duration of your UK stay</li>
+                    <li><strong>Photograph</strong> – Meeting UK visa specifications (taken digitally at appointment)</li>
+                    <li><strong>Completed Online Application Form</strong> – All details must be accurate and match supporting documents</li>
+                    <li><strong>Biometric Information</strong> – Fingerprints and photograph taken at visa application centre (mandatory)</li>
+                </ol>
+            </div>
+            
+            <h4>Financial Evidence (CRITICAL)</h4>
+            <div class="info-box">
+                <p>You must demonstrate you have sufficient funds to support yourself during your visit WITHOUT working in the UK. Acceptable evidence includes:</p>
+                <ul>
+                    <li><strong>Bank Statements</strong> – Minimum 6 months showing consistent balance and transaction history; must detail origin of funds held</li>
+                    <li><strong>Proof of Earnings</strong> – Recent payslips (last 6 months) AND employment letter confirming position, salary, role, company contact details, and length of employment</li>
+                    <li><strong>Sponsorship Letters</strong> (if being sponsored) – Letter from sponsor with their financial proof; must explain relationship to applicant</li>
+                    <li><strong>Building Society Books</strong> – Showing origin of funds</li>
+                </ul>
+            </div>
+            
+            <div class="warning-box">
+                <p><strong>Documents NOT accepted as financial evidence:</strong> Credit card statements, driving licence, personal photographs, photocopies of bank cards, notarial certificates, business cards, certificates relating to leisure activities.</p>
+            </div>
+            
+            <h4>Purpose of Visit Documentation</h4>
+            <ul>
+                <li><strong>Detailed Itinerary</strong> – Including dates, places to visit (your Cotswold Way walking plan with stage-by-stage breakdown)</li>
+                <li><strong>Accommodation Bookings</strong> – Confirmed hotel/B&B reservations OR invitation from UK-based host with address proof</li>
+                <li><strong>Return Flight Tickets</strong> – Evidence you intend to leave UK after visit (BOOK AFTER visa approval if possible)</li>
+                <li><strong>Walking Activity Details</strong> – Explain this is a holiday activity, not commercial or paid participation</li>
+            </ul>
+            
+            <h4>Ties to Home Country (India)</h4>
+            <p>To prove you will return to India, provide evidence such as:</p>
+            <ul>
+                <li><strong>Employment Letter</strong> – Confirming job continues after return, leave approval granted</li>
+                <li><strong>Property Documents</strong> – Ownership deeds, rental agreements showing residential ties</li>
+                <li><strong>Family Commitments</strong> – Marriage certificate, children's school enrollment</li>
+                <li><strong>Business Ownership</strong> – Registration documents if self-employed/business owner</li>
+                <li><strong>Study Enrollment</strong> – If student, confirmation of continued studies</li>
+            </ul>
+            
+            <h3>Application Process Summary</h3>
+            <ol>
+                <li><strong>Step 1:</strong> Complete online application at <a href="https://www.gov.uk/standard-visitor/apply-standard-visitor-visa" target="_blank" rel="noopener noreferrer">GOV.UK Standard Visitor page</a></li>
+                <li><strong>Step 2:</strong> Pay visa fee online (required before continuing)</li>
+                <li><strong>Step 3:</strong> Book appointment at VFS Global visa application centre in India (<a href="https://www.vfsglobal.com/uk/india/" target="_blank" rel="noopener noreferrer">vfsglobal.com/uk/india</a>)</li>
+                <li><strong>Step 4:</strong> Attend appointment for biometrics (fingerprints, photo) and submit documents</li>
+                <li><strong>Step 5:</strong> Wait for decision (typically 3 weeks)</li>
+                <li><strong>Step 6:</strong> Collect passport with visa vignette OR access eVisa digitally</li>
+            </ol>
+            
+            <div class="info-box">
+                <h4>eVisa System (Current Policy)</h4>
+                <p>Successful applicants now receive an <strong>eVisa</strong> (digital record linked to passport) rather than a physical visa sticker. You must:</p>
+                <ul>
+                    <li>Create a UKVI account at <a href="https://www.gov.uk/evisa/set-up-ukvi-account" target="_blank" rel="noopener noreferrer">gov.uk/evisa</a></li>
+                    <li>Confirm your identity</li>
+                    <li>Link your UKVI account to your eVisa</li>
+                    <li>eVisa access typically available immediately, but can take up to 24 hours</li>
+                </ul>
+            </div>
+            
+            <h3>Special Considerations for Indian Applicants</h3>
+            <ul>
+                <li><strong>Tuberculosis Test:</strong> Required ONLY if visiting for MORE than 6 months. Not needed for standard tourist walks</li>
+                <li><strong>Document Translations:</strong> Any documents not in English or Welsh must have certified translations</li>
+                <li><strong>Previous Travels:</strong> Be prepared to show travel history for past 10 years if requested</li>
+                <li><strong>Interview Questions:</strong> Practice explaining your walk plans clearly and demonstrating strong reasons to return to India</li>
+            </ul>
+            
+            <h3>Official Resources</h3>
+            <div class="success-box">
+                <ul>
+                    <li><strong>Standard Visitor Visa Overview:</strong> <a href="https://www.gov.uk/standard-visitor" target="_blank" rel="noopener noreferrer">gov.uk/standard-visitor</a></li>
+                    <li><strong>Apply Now:</strong> <a href="https://visas-immigration.service.gov.uk/apply-visa-type/visit" target="_blank" rel="noopener noreferrer">Apply for Standard Visitor Visa</a></li>
+                    <li><strong>Check if You Need a Visa:</strong> <a href="https://www.gov.uk/check-uk-visa" target="_blank" rel="noopener noreferrer">gov.uk/check-uk-visa</a></li>
+                    <li><strong>Supporting Documents Guide:</strong> <a href="https://www.gov.uk/government/publications/visitor-visa-guide-to-supporting-documents" target="_blank" rel="noopener noreferrer">Visitor visa: guide to supporting documents</a></li>
+                    <li><strong>Find a Visa Application Centre:</strong> <a href="https://www.gov.uk/find-a-visa-application-centre" target="_blank" rel="noopener noreferrer">gov.uk/find-a-visa-application-centre</a></li>
+                    <li><strong>Contact UKVI:</strong> <a href="https://www.gov.uk/contact-ukvi-inside-outside-uk" target="_blank" rel="noopener noreferrer">Contact UKVI (inside/outside UK)</a></li>
+                </ul>
+            </div>
+            
+            <div class="warning-box" style="margin-top: 30px;">
+                <strong>Final Verification Required:</strong> All visa information reflects GOV.UK guidance as of October 2026. Regulations may have changed since this document was prepared. ALWAYS check official sources BEFORE applying: <a href="https://www.gov.uk/standard-visitor" target="_blank" rel="noopener noreferrer">www.gov.uk/standard-visitor</a>
+            </div>
+            
+            <div class="info-box" style="margin-top: 20px;">
+                <strong>Not Legal Advice:</strong> This summary is provided for general informational purposes only. Immigration decisions are made on individual circumstances. Consult with qualified immigration professionals for personalized advice on your situation.
+            </div>
+        </div>
+        
+    </div>
+    
+    <footer>
+        <div class="container">
+            <h3>Cotswold Way Trek Plan</h3>
+            <p>Comprehensive guide for walking the 102-mile National Trail</p>
+            <p style="margin-top: 15px;">
+                <strong>Primary Sources Used:</strong><br>
+                <a href="https://www.nationaltrail.co.uk/en_GB/trails/cotswold-way/" target="_blank" rel="noopener noreferrer">National Trails – Cotswold Way</a> | 
+                <a href="https://cotswoldway.org/" target="_blank" rel="noopener noreferrer">Cotswold Way Association</a> | 
+                <a href="https://www.gov.uk/standard-visitor" target="_blank" rel="noopener noreferrer">GOV.UK – Standard Visitor Visa</a> | 
+                <a href="https://explorethecotswolds.com/cotswold-way-accommodation/" target="_blank" rel="noopener noreferrer">Explore the Cotswolds</a>
+            </p>
+            <p class="footer-note">
+                Last Updated: October 2026 | Currency: GBP (British Pounds) | Time-Sensitive Information: Verified against official sources as of publication date
+            </p>
+            <p class="footer-note" style="margin-top: 10px; font-size: 0.8rem; opacity: 0.7;">
+                This plan is for informational purposes only and does not constitute personalized medical, legal, or immigration advice. Verify all time-sensitive information directly against official sources before travel. All costs shown are estimates.
+            </p>
+        </div>
+    </footer>
+    
+    <script>
+        function openTab(evt, tabName) {
+            // Hide all tab contents
+            var i, tabcontent, tabbuttons;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+                tabcontent[i].classList.remove("active");
+            }
+            
+            // Remove active class from all buttons
+            tabbuttons = document.getElementsByClassName("tab-button");
+            for (i = 0; i < tabbuttons.length; i++) {
+                tabbuttons[i].classList.remove("active");
+                tabbuttons[i].setAttribute("aria-selected", "false");
+            }
+            
+            // Show selected tab content
+            document.getElementById(tabName).style.display = "block";
+            document.getElementById(tabName).classList.add("active");
+            
+            // Add active class to clicked button
+            evt.currentTarget.classList.add("active");
+            evt.currentTarget.setAttribute("aria-selected", "true");
+        }
+        
+        // Initialize first tab as active on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelector('.tab-button').click();
+        });
+    </script>
+</body>
+</html>
