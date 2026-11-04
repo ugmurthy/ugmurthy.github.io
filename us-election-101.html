@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A plain-English guide to US midterm elections, Congress, and how election results shape a president's ability to govern.">
+  <title>US Elections 101: What Midterms Change</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #102a43;
+      --blue: #2457a7;
+      --red: #b84343;
+      --ink: #243b53;
+      --muted: #526579;
+      --paper: #ffffff;
+      --wash: #f2f6fb;
+      --line: #d9e2ec;
+      --gold: #f4c95d;
+      --radius: 18px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--wash); color: var(--ink); line-height: 1.65; }
+    a { color: #174ea6; text-underline-offset: .18em; }
+    a:hover { color: #10336d; }
+    .hero { color: white; background: linear-gradient(125deg, #102a43 0%, #1b4778 68%, #9a343c 100%); padding: 4.5rem 1.25rem 4rem; }
+    .hero-inner, main, footer { width: min(100% - 2rem, 980px); margin-inline: auto; }
+    .eyebrow { text-transform: uppercase; letter-spacing: .14em; font-weight: 750; font-size: .78rem; color: #ffe49a; }
+    h1 { font-size: clamp(2.4rem, 6vw, 4.5rem); letter-spacing: -.045em; line-height: 1.04; max-width: 820px; margin: .55rem 0 1rem; }
+    .hero p { max-width: 700px; font-size: 1.15rem; color: #eef4fb; margin: 0; }
+    .hero .date { margin-top: 1.5rem; font-size: .9rem; color: #d6e2f0; }
+    main { padding: 2rem 0 3rem; }
+    .notice { background: #fff8e5; border: 1px solid #f1d78a; border-left: 5px solid #d49a16; border-radius: 12px; padding: 1rem 1.2rem; margin: 0 0 1.6rem; }
+    .notice strong { color: #684b00; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .card, section.panel { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.4rem 1.5rem; box-shadow: 0 5px 18px rgba(16,42,67,.045); }
+    section.panel { margin-top: 1rem; }
+    h2 { color: var(--navy); font-size: clamp(1.45rem, 3vw, 1.9rem); letter-spacing: -.025em; line-height: 1.2; margin: 0 0 .75rem; }
+    h3 { color: var(--navy); font-size: 1.15rem; margin: 0 0 .45rem; }
+    p { margin: .45rem 0 .8rem; }
+    .card p:last-child, section p:last-child { margin-bottom: 0; }
+    .big-number { color: var(--blue); font-size: 2rem; font-weight: 800; letter-spacing: -.04em; line-height: 1.1; margin-bottom: .35rem; }
+    .tag { display: inline-block; border-radius: 99px; padding: .2rem .65rem; background: #eaf1fb; color: #214e8a; font-size: .78rem; font-weight: 750; margin-bottom: .6rem; }
+    .tag.red { background: #fae9e8; color: #923434; }
+    .tag.gold { background: #fff2cc; color: #765000; }
+    ul, ol { padding-left: 1.25rem; margin: .45rem 0 .3rem; }
+    li { padding-left: .15rem; margin: .35rem 0; }
+    .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: .7rem; margin-top: 1rem; }
+    .step { border: 1px solid var(--line); border-radius: 13px; padding: .9rem; background: #f8fafc; }
+    .step b { display: block; color: var(--blue); margin-bottom: .25rem; }
+    .step span { font-size: .92rem; }
+    .callout { border-radius: 14px; padding: 1rem 1.15rem; background: #edf5ff; border-left: 4px solid var(--blue); margin-top: 1rem; }
+    .comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: .8rem; }
+    .comparison > div { background: #f8fafc; border: 1px solid var(--line); border-radius: 12px; padding: 1rem; }
+    .country-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .compare-card { background: #f8fafc; border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem; }
+    .compare-card h3 { margin-bottom: .65rem; }
+    .compare-card h4 { color: var(--blue); font-size: .9rem; margin: .85rem 0 .2rem; }
+    .compare-card p { margin: .2rem 0 .45rem; }
+    .compare-card p:last-child { margin-bottom: 0; }
+    .sources { font-size: .92rem; }
+    .sources li { overflow-wrap: anywhere; }
+    .small { color: var(--muted); font-size: .9rem; }
+    footer { color: var(--muted); border-top: 1px solid var(--line); padding: 1.2rem 0 2rem; font-size: .88rem; }
+    @media (max-width: 680px) {
+      .grid, .comparison { grid-template-columns: 1fr; }
+      .flow { grid-template-columns: repeat(2, 1fr); }
+      .hero { padding-top: 3.2rem; }
+      .card, section.panel { padding: 1.15rem; }
+    }
+    @media (max-width: 390px) { .flow { grid-template-columns: 1fr; } }
+    @media print {
+      body { background: white; }
+      .hero { background: var(--navy) !important; print-color-adjust: exact; }
+      .card, section.panel { box-shadow: none; break-inside: avoid; }
+      a { color: inherit; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">A plain-English guide</div>
+      <h1>US Elections 101:<br>What Midterms Change</h1>
+      <p>Americans have voted for Congress. Here is what the House and Senate do, what midterm results can change, and why the president still has to work with Congress.</p>
+      <div class="date">Prepared November 4, 2026 · General rules, not a report of election results</div>
+    </div>
+  </header>
+
+  <main>
+    <aside class="notice" aria-label="Important note about results">
+      <strong>About this election:</strong> Election Day has passed, but this guide does not claim who won or which party controls Congress. Vote counting, canvassing and certification can take time. Check your state election office and trusted reporting for verified results.
+    </aside>
+
+    <section class="panel">
+      <span class="tag gold">The big idea</span>
+      <h2>Midterms are a check-in on Congress—not a vote for president</h2>
+      <p>Congressional elections happen every two years. A <strong>midterm</strong> is the election held halfway through a president’s four-year term. Voters choose members of Congress, and often state and local officials too. They do <strong>not</strong> elect the president in a midterm.</p>
+      <p>The outcome can make it easier or harder for a president to pass laws, approve spending, and secure Senate approval for appointments. It does not automatically remove the president or cancel presidential powers.</p>
+    </section>
+
+    <div class="grid" aria-label="The two chambers of Congress">
+      <article class="card">
+        <span class="tag">The House</span>
+        <div class="big-number">435 voting members</div>
+        <h2>Closer to population</h2>
+        <p>The House of Representatives is made up of members elected from districts. The number of districts in each state reflects its population, so more populous states have more House seats. Every House seat is up for election every two years.</p>
+        <p>House members serve <strong>two-year terms</strong>. The House has the sole power to impeach a federal official, and bills for raising revenue must begin there.</p>
+      </article>
+      <article class="card">
+        <span class="tag red">The Senate</span>
+        <div class="big-number">100 senators</div>
+        <h2>Equal state representation</h2>
+        <p>Every state elects two senators, regardless of population. Senators serve <strong>six-year terms</strong>, arranged in three groups (classes) so that about one-third of Senate seats are contested every two years.</p>
+        <p>The Senate considers legislation and has a special role in confirming many presidential nominees and consenting to treaties. It conducts impeachment trials; conviction requires a two-thirds vote of senators present.</p>
+      </article>
+    </div>
+
+    <section class="panel">
+      <span class="tag gold">A comparison with India</span>
+      <h2>US Congress and India’s Parliament: similar chambers, different systems</h2>
+      <p>The US House and Senate can be compared with India’s Lok Sabha and Rajya Sabha as a quick guide—but they are <strong>not exact equivalents</strong>. The biggest difference is how the executive works: the US President leads a separately elected executive, while India’s Prime Minister and Council of Ministers govern only while they retain the confidence of the Lok Sabha.</p>
+      <div class="country-grid" aria-label="Comparison of US and Indian legislative chambers">
+        <article class="compare-card">
+          <span class="tag">US House</span>
+          <h3>Compared with India’s Lok Sabha</h3>
+          <h4>What is similar</h4>
+          <p>Both are the directly elected, population-linked lower chamber of a national legislature. Both have a central role in passing laws and approving public spending.</p>
+          <h4>How they differ</h4>
+          <p><strong>US House:</strong> 435 voting members, elected from districts apportioned among states by population; all serve two-year terms and all seats are contested every two years.</p>
+          <p><strong>Lok Sabha:</strong> 543 elected seats at present, filled by direct elections in constituencies; its normal term is five years, but it can be dissolved earlier.</p>
+          <p>India’s national government depends on Lok Sabha confidence: if it loses that support, the government must resign or seek another constitutional resolution. A US President does not need the House’s confidence to stay in office.</p>
+        </article>
+        <article class="compare-card">
+          <span class="tag red">US Senate</span>
+          <h3>Compared with India’s Rajya Sabha</h3>
+          <h4>What is similar</h4>
+          <p>Both are continuing upper chambers: they are not dissolved all at once, and members serve staggered terms. Both review legislation and represent states in the national legislature.</p>
+          <h4>How they differ</h4>
+          <p><strong>US Senate:</strong> 100 members—two directly elected senators from every state, whatever its population. Senators serve six-year terms, with about one-third of seats up every two years.</p>
+          <p><strong>Rajya Sabha:</strong> The official Parliament site lists a strength of 245: 233 members elected indirectly by state and specified Union Territory legislators, plus 12 nominated by the President. States do not have equal numbers; representation varies broadly with population. Members serve six-year terms, with about one-third retiring every two years.</p>
+          <p>The US Senate has distinctive powers over many presidential appointments and treaties. The Rajya Sabha has an important role in ordinary laws, but a special, more limited role on Money Bills.</p>
+        </article>
+      </div>
+      <div class="callout"><strong>Different rules for money laws:</strong> US revenue-raising bills must start in the House, although the Senate can amend them. In India, a constitutionally defined <em>Money Bill</em> can be introduced only in the Lok Sabha; the Rajya Sabha can recommend changes but cannot block or amend it, and must return it within 14 days. This does not mean the Rajya Sabha is merely advisory on ordinary bills, nor is India’s Money Bill category the same as every US budget or spending bill.</div>
+      <div class="comparison">
+        <div><span class="tag">United States</span><h3>Presidential system</h3><p>Voters elect a President separately from Congress. The President leads the executive branch; Congress makes laws and can constrain the President through its constitutional powers. A change in congressional control does not itself remove a President.</p></div>
+        <div><span class="tag red">India</span><h3>Parliamentary system</h3><p>The President is the constitutional head of state. The Prime Minister and Council of Ministers lead the government and are collectively responsible to the Lok Sabha. The Rajya Sabha scrutinizes government and legislates, but it does not decide whether the government retains Lok Sabha confidence.</p></div>
+      </div>
+      <p class="small">In short: the House–Lok Sabha and Senate–Rajya Sabha pairings are useful for orientation, but chamber powers and executive accountability make the systems different.</p>
+    </section>
+
+    <section class="panel">
+      <h2>How a bill becomes law—and where the president fits</h2>
+      <p>Both chambers generally need to agree to the same bill before it can go to the president. The process makes the president and Congress partners in lawmaking, but gives each a different job.</p>
+      <div class="flow" aria-label="Basic legislative process">
+        <div class="step"><b>1 · Proposed</b><span>A member of Congress introduces a bill.</span></div>
+        <div class="step"><b>2 · House + Senate</b><span>Both chambers consider and pass the same text.</span></div>
+        <div class="step"><b>3 · President</b><span>The president signs it into law or vetoes it.</span></div>
+        <div class="step"><b>4 · Possible override</b><span>Congress can override a veto with two-thirds votes in both chambers.</span></div>
+      </div>
+      <div class="callout"><strong>Key point:</strong> A president can propose priorities, negotiate and persuade, but cannot ordinarily make federal laws alone. A veto can block a bill for now, but it is not always final: the Constitution allows Congress to override it with a two-thirds vote in each chamber.</div>
+    </section>
+
+    <section class="panel">
+      <h2>What Congress can do that matters to a president</h2>
+      <div class="grid">
+        <article>
+          <h3>Pass—or stall—laws</h3>
+          <p>Legislation needs approval from both the House and Senate. Different party majorities, or disagreement within a president’s own party, can make an agenda difficult to pass. A majority does not guarantee agreement on every bill.</p>
+        </article>
+        <article>
+          <h3>Control federal spending</h3>
+          <p>Congress taxes and authorizes government spending through laws. Federal funds generally cannot be drawn from the Treasury without appropriations made by law. The president proposes priorities, but Congress must act on spending legislation.</p>
+        </article>
+        <article>
+          <h3>Review nominees and treaties</h3>
+          <p>The president nominates many senior officials and federal judges. The Senate provides advice and consent for many appointments. The Senate also considers treaties, which require agreement by two-thirds of senators present.</p>
+        </article>
+        <article>
+          <h3>Investigate and hold officials accountable</h3>
+          <p>Congress conducts oversight, including through committees. The House may impeach; the Senate holds the trial. Impeachment is a constitutional process, not the same thing as an ordinary election or an automatic removal from office.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Why the party balance matters—but does not tell the whole story</h2>
+      <p>House and Senate control are decided separately. One party can lead the House while another leads the Senate; the president’s party may control both, neither, or just one. When the president faces an opposing-party majority in one or both chambers, this is often called <strong>divided government</strong>.</p>
+      <p>Divided government can mean more negotiation, delays, investigations, or disagreement over spending and appointments. It does not mean the government stops working, and it does not make every presidential action impossible. Outcomes depend on the issue, the votes available, and whether lawmakers can reach agreement.</p>
+      <p>Newly elected members do not take office on Election Night. Members of Congress begin their new terms on January 3 following the election, so the existing Congress remains in place during the transition.</p>
+    </section>
+
+    <section class="panel">
+      <h2>What exactly are people voting for?</h2>
+      <ol>
+        <li><strong>House:</strong> Voters in each congressional district choose a representative. All 435 voting seats are contested every two years.</li>
+        <li><strong>Senate:</strong> Voters statewide choose a senator if their state has a Senate seat in that election’s class. Not every state has a Senate race in every election.</li>
+        <li><strong>Other races and questions:</strong> State and local offices, ballot measures, and other contests may also be on the ballot.</li>
+      </ol>
+      <p>Federal Election Day is generally the first Tuesday after the first Monday in November. Registration deadlines, voter ID rules, early voting, mail ballots and polling arrangements vary by state, so voters should check their state or local election office for practical details.</p>
+      <div class="comparison">
+        <div><span class="tag">Congressional elections</span><h3>House and Senate</h3><p>Voters directly choose candidates for Congress. Midterms are congressional elections held between presidential elections.</p></div>
+        <div><span class="tag red">Presidential elections</span><h3>A separate process</h3><p>Presidential elections happen every four years. The statewide popular vote determines the selection of presidential electors under state rules; electors formally cast Electoral College votes. The Electoral College does not choose members of Congress.</p></div>
+      </div>
+    </section>
+
+    <section class="panel sources">
+      <h2>Sources and further reading</h2>
+      <p class="small">Official, nonpartisan references for the mechanics described above. State and local election offices are the best source for local voting instructions and certified results.</p>
+      <ul>
+        <li><a href="https://www.usa.gov/midterm-elections">USA.gov: Midterm elections</a></li>
+        <li><a href="https://www.house.gov/the-house-explained">U.S. House of Representatives: The House Explained</a></li>
+        <li><a href="https://www.senate.gov/about/origins-foundations/senate-and-constitution/senate-classes.htm">U.S. Senate: Senate Classes</a></li>
+        <li><a href="https://constitution.congress.gov/constitution/article-1/">Constitution Annotated: Article I (Congress)</a></li>
+        <li><a href="https://constitution.congress.gov/constitution/article-2/">Constitution Annotated: Article II (Executive Branch)</a></li>
+        <li><a href="https://www.usa.gov/how-to-vote">USA.gov: How to vote</a></li>
+        <li><a href="https://www.usa.gov/presidential-election-process">USA.gov: Presidential election process</a></li>
+        <li><a href="https://www.usa.gov/electoral-college">USA.gov: Electoral College</a></li>
+        <li><a href="https://sansad.in/rs/about/introduction">Parliament of India, Rajya Sabha: Introduction and functions</a></li>
+        <li><a href="https://legislative.gov.in/static/uploads/2025/07/ca7ce5c746fa7480804bbdeb6cb704f0.pdf">Legislative Department, Government of India: Constitution of India (PDF)</a></li>
+      </ul>
+    </section>
+  </main>
+  <footer>
+    <p>This explainer describes general US federal election rules. It does not provide state-specific voting instructions or report 2026 election winners.</p>
+  </footer>
+</body>
+</html>
