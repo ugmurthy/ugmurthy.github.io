@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Push-Ups for Runners: A Practical Form Tutorial</title>
+<style>
+  :root {
+    --bg: #0f1419;
+    --surface: #1a2230;
+    --surface-2: #232f42;
+    --accent: #e8703a;
+    --accent-2: #4fb6d8;
+    --text: #e6edf3;
+    --muted: #9aa7b5;
+    --good: #6cc070;
+    --warn: #e8b339;
+    --bad: #e8554d;
+    --line: #2d3a4f;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.7;
+    font-size: 17px;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+  header.hero {
+    background: linear-gradient(135deg, #1b2638 0%, #2a3346 60%, #3a2c2a 100%);
+    border-bottom: 3px solid var(--accent);
+    padding: 56px 0 40px;
+  }
+  header.hero h1 {
+    font-size: 2.4rem;
+    margin: 0 0 10px;
+    letter-spacing: -0.5px;
+  }
+  header.hero .sub {
+    color: var(--accent-2);
+    font-size: 1.15rem;
+    margin: 0 0 16px;
+    font-weight: 600;
+  }
+  header.hero p.intro {
+    color: var(--muted);
+    max-width: 640px;
+    margin: 0;
+  }
+  nav.toc {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin: 28px 0 8px;
+  }
+  nav.toc h2 { margin: 0 0 10px; font-size: 1.1rem; color: var(--accent-2); }
+  nav.toc ol { margin: 0; padding-left: 22px; }
+  nav.toc li { margin: 4px 0; }
+  nav.toc a { color: var(--accent); text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+  section {
+    padding: 30px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  section:last-of-type { border-bottom: none; }
+  h2 {
+    color: var(--text);
+    font-size: 1.6rem;
+    margin: 0 0 6px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  h2 .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 38px;
+    height: 38px;
+    background: var(--accent);
+    color: #1a0e08;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+  h3 { color: var(--accent-2); margin: 22px 0 6px; font-size: 1.15rem; }
+  p { margin: 10px 0; }
+  ul, ol { margin: 10px 0; padding-left: 24px; }
+  li { margin: 6px 0; }
+  .lead { color: var(--muted); font-style: italic; margin-top: 0; }
+  .callout {
+    background: var(--surface);
+    border-left: 4px solid var(--accent-2);
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin: 18px 0;
+  }
+  .callout.runner {
+    border-left-color: var(--accent);
+    background: linear-gradient(90deg, rgba(232,112,58,0.10), var(--surface) 40%);
+  }
+  .callout.runner strong { color: var(--accent); }
+  .callout strong { color: var(--accent-2); }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 0.97rem;
+  }
+  th, td {
+    border: 1px solid var(--line);
+    padding: 10px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: var(--surface-2); color: var(--accent-2); }
+  tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+  .step-list { counter-reset: step; list-style: none; padding-left: 0; }
+  .step-list li {
+    counter-increment: step;
+    position: relative;
+    padding-left: 44px;
+    margin: 14px 0;
+  }
+  .step-list li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0; top: 0;
+    width: 30px; height: 30px;
+    background: var(--accent-2);
+    color: #07181d;
+    border-radius: 50%;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.95rem;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 4px;
+    vertical-align: middle;
+  }
+  .badge.do { background: rgba(108,192,112,0.15); color: var(--good); border: 1px solid rgba(108,192,112,0.4); }
+  .badge.dont { background: rgba(232,85,77,0.15); color: var(--bad); border: 1px solid rgba(232,85,77,0.4); }
+  .progression {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin: 18px 0;
+  }
+  .progression .step-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 14px;
+    position: relative;
+  }
+  .progression .step-card .lvl {
+    font-size: 0.7rem;
+    color: var(--accent);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .progression .step-card .name { font-weight: 700; margin: 4px 0; }
+  .progression .step-card .desc { font-size: 0.85rem; color: var(--muted); }
+  .progression .step-card .arrow { color: var(--line); text-align: right; }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    padding: 30px 0 50px;
+    font-size: 0.85rem;
+  }
+  .ref-list { font-size: 0.85rem; color: var(--muted); }
+  @media (max-width: 600px) {
+    body { font-size: 16px; }
+    header.hero h1 { font-size: 1.8rem; }
+    h2 { font-size: 1.35rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="sub">Strength for Distance Runners</div>
+    <h1>Push-Ups for Runners: A Practical Form Tutorial</h1>
+    <p class="intro">
+      Runners spend most of their training developing the legs and cardiovascular engine, but the
+      upper body quietly does essential work: stabilizing the trunk, driving the arm swing, and
+      holding posture when fatigue sets in late in a race. The push-up is one of the most
+      time-efficient, equipment-free ways to build that upper-body strength. This tutorial walks
+      you through proper form from the ground up&mdash;no gym required.
+    </p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <nav class="toc">
+    <h2>In This Tutorial</h2>
+    <ol>
+      <li><a href="#setup">Setup: Getting Into Position</a></li>
+      <li><a href="#alignment">Body Alignment</a></li>
+      <li><a href="#hands">Hand and Arm Positioning</a></li>
+      <li><a href="#lowering">The Lowering (Eccentric) Phase</a></li>
+      <li><a href="#pressing">The Pressing (Concentric) Phase</a></li>
+      <li><a href="#breathing">Breathing</a></li>
+      <li><a href="#mistakes">Common Form Mistakes</a></li>
+      <li><a href="#beginners">Beginner Modifications</a></li>
+      <li><a href="#progression">Progression Guidance</a></li>
+      <li><a href="#safety">Practical Safety Considerations</a></li>
+    </ol>
+  </nav>
+
+  <!-- ===================== SETUP ===================== -->
+  <section id="setup">
+    <h2><span class="num">1</span>Setup: Getting Into Position</h2>
+    <p class="lead">How you begin the rep sets the ceiling for how well you can finish it.</p>
+    <p>
+      Start by finding a firm, level surface&mdash;a hardwood floor, yoga mat, or low-pile carpet
+      all work. Avoid soft beds or thick cushions, which destabilize the wrists and make it hard
+      to feel your alignment.
+    </p>
+    <h3>Step-by-step setup</h3>
+    <ol class="step-list">
+      <li><strong>Kneel on the floor</strong> and place both hands flat beneath your shoulders, about shoulder-width apart, fingers spread comfortably and pointing forward or slightly outward.</li>
+      <li><strong>Extend one leg back</strong>, then the other, so you're balanced on your hands and the balls of your feet with your legs together.</li>
+      <li><strong>Screw your hands into the floor</strong> as if you were trying to twist the fingertips outward (the hands stay still, but you create tension through the wrists and forearms). This stabilizes the shoulders.</li>
+      <li><strong>Brace your core</strong> as if you're about to be gently poked in the stomach&mdash;not sucked in, but actively tensed.</li>
+      <li><strong>Squeeze your glutes</strong> and tuck your pelvis slightly so your lower back is neutral, not arched.</li>
+      <li><strong>Set your gaze</strong> about a foot in front of your hands so your neck stays long and neutral.</li>
+    </ol>
+    <div class="callout runner">
+      <strong>For runners:</strong> That "brace-and-squeeze" setup is the same trunk control you want during the
+      late miles of a long run or race. Practicing it under load here makes it easier to recall when your form
+      starts breaking down at mile 20.
+    </div>
+  </section>
+
+  <!-- ===================== ALIGNMENT ===================== -->
+  <section id="alignment">
+    <h2><span class="num">2</span>Body Alignment</h2>
+    <p class="lead">A push-up is a moving plank. If the plank is broken, the push-up is broken.</p>
+    <p>
+      From the side, your body should form a straight line from your ears through your shoulders,
+      hips, knees, and ankles. No sagging hips, no piked hips pushed toward the ceiling.
+    </p>
+    <h3>Key alignment checkpoints</h3>
+    <ul>
+      <li><strong>Head and neck:</strong> Neutral. Don't crane up to look forward or let the head drop toward the floor. The neck is a continuation of the spine line.</li>
+      <li><strong>Shoulders:</strong> Pulled down and back, away from the ears&mdash;not shrugging up toward the neck. Think "tuck the shoulder blades into your back pockets."</li>
+      <li><strong>Torso:</strong> Ribs stacked over hips. Engage the abs so the lower back doesn't arch.</li>
+      <li><strong>Hips:</strong> Level with the shoulders and heels. A common error is letting the hips sag, which dumps load into the lumbar spine instead of the chest.</li>
+      <li><strong>Legs:</strong> Straight (in the standard push-up) and together, glutes engaged, heels pushing back.</li>
+    </ul>
+    <div class="callout">
+      <strong>Self-check:</strong> Have a friend snap a side photo of you at the top of a rep. Draw an imaginary line
+      from ear to ankle&mdash;if your hips break that line, reset your brace before continuing.
+    </div>
+  </section>
+
+  <!-- ===================== HANDS ===================== -->
+  <section id="hands">
+    <h2><span class="num">3</span>Hand and Arm Positioning</h2>
+    <p class="lead">Hand placement changes which muscles do the work. Get the basics right first.</p>
+    <h3>Standard (baseline) placement</h3>
+    <ul>
+      <li><strong>Width:</strong> Hands directly under the shoulders, roughly shoulder-width apart. A good cue: when you look down, your thumbs should line up with your armpits.</li>
+      <li><strong>Finger direction:</strong> Forward, or angled slightly outward (about 15 degrees) if that's more comfortable for your wrists.</li>
+      <li><strong>Hand contact:</strong> Flat palm with the heel of the hand and the base of the fingers pressing evenly. Spread the fingers slightly to distribute load.</li>
+      <li><strong>Elbow angle:</strong> As you descend, the elbows should track at roughly a 45-degree angle from the torso&mdash;not flared out to 90 degrees (stresses the shoulder) and not pinned to the ribs (reduces chest activation and overloads the triceps).</li>
+      <li><strong>Forearm position:</strong> Vertical when viewed from the side at the bottom of the rep. Your forearms should form a near-straight line from elbow to wrist, not angled forward or back.</li>
+    </ul>
+    <div class="callout runner">
+      <strong>For runners:</strong> Wide, flared-elbow push-ups are a frequent cause of shoulder irritation&mdash;the
+      last thing you want when your arms also need to drive a 26.2-mile race. The 45-degree elbow track keeps the
+      shoulder joint happy and transfers well to the arm-swing mechanics of running.
+    </div>
+    <h3>Variations and what they emphasize</h3>
+    <table>
+      <thead>
+        <tr><th>Hand position</th><th>Primary emphasis</th><th>When to use</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Standard (shoulder-width)</td><td>Balanced chest, shoulders, triceps</td><td>Your default; build strength here first</td></tr>
+        <tr><td>Narrow / "diamond"</td><td>Triceps</td><td>Triceps carry the arm swing&mdash;useful late in races</td></tr>
+        <tr><td>Wide</td><td>More chest, less triceps</td><td>Sparingly; raises shoulder strain</td></tr>
+        <tr><td>Hands elevated (incline)</td><td>Upper chest, easier load</td><td>Regression for beginners or high-volume work</td></tr>
+        <tr><td>Feet elevated (decline)</td><td>Upper chest and shoulders, harder load</td><td>Progression once standard is mastered</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===================== LOWERING ===================== -->
+  <section id="lowering">
+    <h2><span class="num">4</span>The Lowering (Eccentric) Phase</h2>
+    <p class="lead">You get stronger by controlling the descent, not by collapsing into the floor.</p>
+    <p>
+      The lowering phase&mdash;the eccentric portion&mdash;is where a lot of strength and tissue
+      quality is built. Aim for a controlled descent of roughly 2 to 3 seconds.
+    </p>
+    <h3>What to feel</h3>
+    <ul>
+      <li><strong>Pull yourself down</strong> rather than letting gravity drop you. Imagine rowing your body toward the floor using your chest and back.</li>
+      <li><strong>Maintain total-body tension.</strong> The brace, glute squeeze, and leg position established at the top should not change on the way down.</li>
+      <li><strong>Elbows track at 45 degrees</strong> as described above; the elbows should travel back, not out to the sides.</li>
+      <li><strong>Depth:</strong> Lower until your chest is about a fist's width above the floor. Your chest&mdash;not your nose or stomach&mdash;should be the lowest point.</li>
+      <li><strong>Common depth error:</strong> Stopping halfway. A partial rep under-trains the bottom range, where runners are often weakest.</li>
+    </ul>
+    <div class="callout">
+      <strong>Eccentric training transfers well to running.</strong> The controlled lowering builds tendon
+      stiffness and the braking strength your legs use on downhills and during foot strike. Slow it down for a
+      few reps and you're training qualities that matter on the road, not just in the gym.
+    </div>
+  </section>
+
+  <!-- ===================== PRESSING ===================== -->
+  <section id="pressing">
+    <h2><span class="num">5</span>The Pressing (Concentric) Phase</h2>
+    <p class="lead">Drive up with control. Speed comes later; quality comes first.</p>
+    <h3>Pressing cues</h3>
+    <ul>
+      <li><strong>Push the floor away</strong> rather than thinking about lifting yourself. Grounding through the hands helps engage the chest and shoulders.</li>
+      <li><strong>Press as a unit.</strong> The chest, shoulders, and triceps should fire together. The elbows straighten fully at the top without locking hard or hyperextending.</li>
+      <li><strong>Keep the plank intact</strong> the entire way up. The hips and shoulders should rise together&mdash;not hips first, then chest.</li>
+      <li><strong>Finish tall.</strong> At the top, return to the exact same stacked position you started in, with shoulders pressed down and away from the ears.</li>
+      <li><strong>Pace:</strong> A controlled 1 to 2 seconds up is ideal. Explosive reps have a place later in training, but only once clean, full-range reps are consistent.</li>
+    </ul>
+    <div class="callout runner">
+      <strong>For runners:</strong> That "press as a unit, hips and chest together" cue is the same postural
+      control that keeps you tall and upright late in a race. When the press breaks down here, the hips shoot up
+      first&mdash;the exact collapse you want to avoid at mile 22.
+    </div>
+  </section>
+
+  <!-- ===================== BREATHING ===================== -->
+  <section id="breathing">
+    <h2><span class="num">6</span>Breathing</h2>
+    <p class="lead">Breathing stabilizes the core and keeps reps smooth. Don't hold your breath longer than a single rep.</p>
+    <h3>The breathing rhythm</h3>
+    <ul>
+      <li><strong>Inhale on the descent.</strong> Breathe in through the nose as you lower, letting the air fill your belly and sides to brace the trunk.</li>
+      <li><strong>Exhale on the press.</strong> Breathe out steadily as you push up&mdash;think of "blowing the floor away."</li>
+      <li><strong>One breath per rep</strong> in a controlled set. If you're holding your breath across multiple reps, the set is too hard or you've lost your rhythm&mdash;reset.</li>
+      <li><strong>Avoid the Valsalva hold for reps.</strong> A brief brace-hold is fine on a heavy single, but for sets of push-ups a rhythmic breath keeps blood pressure steadier and reps smoother.</li>
+    </ul>
+    <div class="callout">
+      <strong>Runner's note:</strong> The diaphragmatic breathing you use here is the same belly-and-rib breathing
+      pattern that supports efficient running respiration. Treat push-up breathing as practice for deep, controlled
+      breath under load.
+    </div>
+  </section>
+
+  <!-- ===================== MISTAKES ===================== -->
+  <section id="mistakes">
+    <h2><span class="num">7</span>Common Form Mistakes</h2>
+    <p class="lead">Most push-up problems come from a few recurring patterns. Spot and fix these first.</p>
+    <table>
+      <thead>
+        <tr><th>Mistake</th><th>What it looks like</th><th>Why it matters</th><th>Fix</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="badge dont">Avoid</span> Sagging hips</td>
+          <td>Hips dip below the shoulder-heel line, lower back arches</td>
+          <td>Dumps load into the lumbar spine instead of the chest; risks back irritation</td>
+          <td>Squeeze glutes, brace abs harder, regress to an easier variation until you can hold the line</td>
+        </tr>
+        <tr>
+          <td><span class="badge dont">Avoid</span> Piked hips</td>
+          <td>Hips pushed up toward the ceiling, body forms an upside-down V</td>
+          <td>Turns the move into a partial shoulder press; under-trains the chest</td>
+          <td>Lengthen the torso back to a straight line; tighten the core, not the hips</td>
+        </tr>
+        <tr>
+          <td><span class="badge dont">Avoid</span> Flared elbows</td>
+          <td>Elbows at 90 degrees from the torso, making a T-shape</td>
+          <td>Excessive strain on the front of the shoulder</td>
+          <td>Tuck elbows to about 45 degrees; hands under the shoulders</td>
+        </tr>
+        <tr>
+          <td><span class="badge dont">Avoid</span> Partial range</td>
+          <td>Chest stops well above the floor; arms not fully straight at the top</td>
+          <td>Builds strength only in the easy range; weak bottom and lockout</td>
+          <td>Lower until chest is a fist above the floor; press to soft, straight elbows</td>
+        </tr>
+        <tr>
+          <td><span class="badge dont">Avoid</span> Head dropping</td>
+          <td>Chin reaches for the floor, neck cranes back</td>
+          <td>Strains the cervical spine; signals a weak chest trying to cheat depth</td>
+          <td>Keep gaze a foot ahead; move the chest, not the chin</td>
+        </tr>
+        <tr>
+          <td><span class="badge dont">Avoid</span> Holding the breath</td>
+          <td>Face reddens, reps become jerky, breath is released in a gasp</td>
+          <td>Spikes blood pressure, breaks core stability</td>
+          <td>One breath per rep: inhale down, exhale up</td>
+        </tr>
+        <tr>
+          <td><span class="badge dont">Avoid</span> Worming / hip-first press</td>
+          <td>Hips rise before the chest on the way up</td>
+          <td>Core is disengaged; reps are inefficient and reinforce poor sequencing</td>
+          <td>Pause at the bottom, brace, then press chest and hips together</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===================== BEGINNERS ===================== -->
+  <section id="beginners">
+    <h2><span class="num">8</span>Beginner Modifications</h2>
+    <p class="lead">
+      There's no prize for grinding out ugly reps from your toes. Pick the variation that lets you
+      hold perfect form, then earn your way down to the floor.
+    </p>
+    <p>
+      Beginners&mdash;and runners who've never trained the upper body&mdash;should start with a
+      variation that reduces the percentage of body weight being pressed while keeping the movement
+      pattern identical. The goal is the same straight-line plank and controlled tempo, just with
+      less load.
+    </p>
+    <h3>Effective beginner variations</h3>
+    <ul>
+      <li><strong>Wall push-ups:</strong> Stand arm's length from a wall, hands on the wall at shoulder height. Easiest on the joints; good first day option.</li>
+      <li><strong>Incline push-ups (hands elevated):</strong> Hands on a bench, countertop, or sturdy chair. The higher the surface, the easier. Lower the surface over days and weeks to approach the floor.</li>
+      <li><strong>Knee push-ups:</strong> Knees on the floor (place a folded mat under them), body in a straight line from knees to ears. Keep the glutes and core engaged&mdash;don't let the hips sag just because the knees are down.</li>
+      <li><strong>Eccentric-only push-ups:</strong> From your toes, lower slowly (3 to 5 seconds) with perfect form, then drop to your knees or stand up to reset. The lowering phase builds the strength that eventually unlocks the full press.</li>
+      <li><strong>Hand-release push-ups:</strong> From your toes, lower all the way to the floor, lift the hands briefly to remove tension, then press up. Forces full range and a clean start to each rep.</li>
+    </ul>
+    <div class="callout">
+      <strong>How to choose:</strong> Use the variation where you can complete 8 to 10 clean reps with a straight
+      body line and a 2-second descent. When that feels manageable for 3 sets, move one step harder.
+    </div>
+  </section>
+
+  <!-- ===================== PROGRESSION ===================== -->
+  <section id="progression">
+    <h2><span class="num">9</span>Progression Guidance</h2>
+    <p class="lead">
+      Progress by mastering a clean repetition standard first, then adding volume, then adding load or
+      difficulty. Don't skip the standard to chase numbers.
+    </p>
+
+    <h3>Progression ladder</h3>
+    <div class="progression">
+      <div class="step-card">
+        <div class="lvl">Level 1</div>
+        <div class="name">Wall push-ups</div>
+        <div class="desc">Build the pattern with minimal load. Target 3&times;10 clean reps.</div>
+      </div>
+      <div class="step-card">
+        <div class="lvl">Level 2</div>
+        <div class="name">Incline push-ups</div>
+        <div class="desc">High surface &rarr; lower surface over time. Target 3&times;10 at each height.</div>
+      </div>
+      <div class="step-card">
+        <div class="lvl">Level 3</div>
+        <div class="name">Knee push-ups</div>
+        <div class="desc">Floor contact, reduced load. Target 3&times;10 with a held plank line.</div>
+      </div>
+      <div class="step-card">
+        <div class="lvl">Level 4</div>
+        <div class="name">Eccentric-only (toes)</div>
+        <div class="desc">Slow lowers build the strength for the full press. 3&times;5 at 3&ndash;5s down.</div>
+      </div>
+      <div class="step-card">
+        <div class="lvl">Level 5</div>
+        <div class="name">Standard push-ups</div>
+        <div class="desc">Full range from the toes. Build to 3&times;10 clean reps before advancing.</div>
+      </div>
+      <div class="step-card">
+        <div class="lvl">Level 6</div>
+        <div class="name">Decline / load</div>
+        <div class="desc">Feet elevated for upper-chest emphasis, or add a weighted vest/resistance.</div>
+      </div>
+    </div>
+
+    <h3>How to add volume and difficulty</h3>
+    <ul>
+      <li><strong>Add reps before adding sets.</strong> Going from 3&times;6 to 3&times;8 is safer than jumping to 5&times;8.</li>
+      <li><strong>Use "grease the groove" sparingly.</strong> Spreading low-rep, high-quality sets through the day can build volume without fatigue, but only if every set is clean&mdash;quality collapses quickly with fatigue.</li>
+      <li><strong>Add tempo before adding reps.</strong> A 3-second lower, 1-second pause at the bottom, 1-second press makes the same rep count dramatically harder and reinforces control.</li>
+      <li><strong>Add load last.</strong> A weighted vest or resistance band across the back increases intensity once standard form is rock-solid for 15+ reps.</li>
+      <li><strong>Deload when form slips.</strong> If your hips start sagging or elbows flare, drop back a level and rebuild. Form is the gate, not the goal.</li>
+    </ul>
+
+    <h3>A simple runner-friendly weekly schedule</h3>
+    <p>
+      Two to three short sessions per week is plenty to build and maintain upper-body strength without
+      interfering with run quality. Keep total volume modest early in a training block and allow at
+      least 48 hours between hard upper-body sessions. Example:
+    </p>
+    <ul>
+      <li><strong>Day 1 (easy run day):</strong> 3 sets of push-ups at your current level, 2&ndash;3 reps shy of failure.</li>
+      <li><strong>Day 3 (after an easy or cross-training day):</strong> 3 sets, same standard, maybe one harder variation for a final set of lower reps.</li>
+      <li><strong>Optional Day 5:</strong> A lighter "quality" session&mdash;fewer reps, stricter tempo (3-1-1).</li>
+    </ul>
+    <div class="callout runner">
+      <strong>Timing tip:</strong> Schedule push-ups <em>after</em> your key run or on easy/cross-training days,
+      never right before a hard workout or race. Fatigued arms and trunk will degrade your running form and
+      pacing when it matters most.
+    </div>
+  </section>
+
+  <!-- ===================== SAFETY ===================== -->
+  <section id="safety">
+    <h2><span class="num">10</span>Practical Safety Considerations</h2>
+    <p class="lead">Strength training should keep you running, not bench you. Respect a few guardrails.</p>
+
+    <h3>Joint and tissue care</h3>
+    <ul>
+      <li><strong>Wrist comfort:</strong> If flat-handed push-ups bother your wrists, try dumbbell handles, push-up handles, or knuckle push-ups on a soft surface to keep the wrist neutral. You can also shift the fingers to angle slightly outward.</li>
+      <li><strong>Shoulder health:</strong> Avoid the elbows-flared, wide-hand pattern if you have any history of shoulder impingement. The 45-degree elbow track is markedly friendlier to the joint.</li>
+      <li><strong>Elbow tendons:</strong> If you feel inner-elbow soreness (common with heavy triceps-dominant work), reduce volume, widen the hand spacing slightly, and add eccentric-only lowering for a week or two.</li>
+      <li><strong>Lower back:</strong> The sagging-hips pattern is the most common cause of back discomfort from push-ups. If your back aches, regress until the plank line is held&mdash;the issue is almost always core, not chest.</li>
+    </ul>
+
+    <h3>General safety guidelines</h3>
+    <ul>
+      <li><strong>Warm up first.</strong> A few minutes of arm circles, cat-cow, and wrist mobility prepares the shoulders and wrists. Cold joints and abrupt loading are a poor combination.</li>
+      <li><strong>Stop at technical failure.</strong> End the set when form breaks, not when you physically can't move. The reps after form collapse are where injuries live.</li>
+      <li><strong>Progress gradually.</strong> A good rule: increase weekly volume (total reps) by no more than about 10&ndash;20%. Sudden jumps in volume are the leading cause of overuse issues.</li>
+      <li><strong>Respect illness and fatigue.</strong> A hard run the day before, poor sleep, or early signs of illness all reduce the load your tissues can handle. Lower the volume or skip the session.</li>
+      <li><strong>Surface matters.</strong> A mat that's too soft destabilizes the wrists; a hard floor with a thin mat is usually the best compromise.</li>
+    </ul>
+
+    <h3>When to seek a professional</h3>
+    <div class="callout">
+      <strong>See a sports medicine physician or physical therapist if you experience:</strong>
+      <ul>
+        <li>Sharp pain in the shoulder, elbow, or wrist during or after push-ups</li>
+        <li>Pain that lingers more than 24&ndash;48 hours after a session</li>
+        <li>Numbness, tingling, or weakness in the arms or hands</li>
+        <li>Any pain that changes how you run&mdash;the upper body and running mechanics are more connected than they appear</li>
+      </ul>
+      A running-focused physical therapist can also screen your shoulder and core stability and tailor a
+      progression to your specific injury history and race goals.
+    </div>
+
+    <div class="callout runner">
+      <strong>Bottom line for runners:</strong> A few well-executed sets of push-ups, done two to three times a
+      week, build the trunk and arm strength that protects your posture and your joints over long miles. Master
+      the form, progress patiently, and let the push-up support&mdash;not compete with&mdash;your running.
+    </div>
+  </section>
+
+  <footer>
+    <p>Push-Ups for Runners &middot; A Self-Contained Form Tutorial<br>
+    Built as a single standalone HTML file. No external dependencies.</p>
+    <p class="ref-list">
+      Form guidance reflects established strength-training and exercise-science principles (e.g., National Strength
+      and Conditioning Association position stands, ACSM guidelines, and standard clinical recommendations for
+      shoulder and core training). For individualized programming or injury concerns, consult a qualified
+      running coach, certified strength and conditioning specialist, or licensed physical therapist.
+    </p>
+  </footer>
+
+</div>
+
+</body>
+</html>
